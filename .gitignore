@@ -24,6 +24,9 @@ logs/
 comparison_*.png
 generate_comparison_plots.py
 
+# LaTeX source (only PDF is distributed)
+report/
+
 # IDE
 .vscode/
 .idea/
