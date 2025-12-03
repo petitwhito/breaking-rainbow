@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Build
+*.egg-info/
+dist/
+build/
+
+# Project specific - training artifacts
+checkpoints/
+logs/
+
+# Comparison plots (generated locally)
+comparison_*.png
+generate_comparison_plots.py
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# UV lock (optional, can be committed)
+# uv.lock

@@ -1,0 +1,688 @@
+\documentclass[11pt,a4paper]{article}
+
+% ============================================================================
+% PACKAGES
+% ============================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\DeclareMathOperator*{\argmax}{argmax}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[numbers]{natbib}
+
+\geometry{margin=2.5cm}
+
+% Path to figures (upload to Overleaf in figures/ folder)
+\graphicspath{{figures/}}
+
+% ============================================================================
+% COLORS
+% ============================================================================
+\definecolor{deepblue}{RGB}{0,51,102}
+\definecolor{linkblue}{RGB}{0,102,204}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=deepblue,
+    citecolor=deepblue,
+    urlcolor=linkblue
+}
+
+% ============================================================================
+% TITLE
+% ============================================================================
+\title{%
+    \vspace{-1cm}
+    \textbf{Progressive Deep Reinforcement Learning for Atari Breakout}\\[0.3cm]
+    \large From DQN to Rainbow: An Incremental Implementation Study
+}
+
+\author{
+    \textbf{Léo Sambrook}\\
+    EPITA\\
+    \texttt{leo.sambrook@epita.fr}
+}
+
+\date{December 2025}
+
+% ============================================================================
+% DOCUMENT
+% ============================================================================
+\begin{document}
+
+\maketitle
+
+% ============================================================================
+% ABSTRACT
+% ============================================================================
+\begin{abstract}
+We present a progressive implementation of Deep Reinforcement Learning algorithms for the Atari Breakout game, starting from the foundational Deep Q-Network (DQN) and incrementally incorporating improvements from subsequent research. Our implementation covers five major steps: (1) the original DQN with target networks from Nature 2015, (2) Double DQN to reduce overestimation bias, (3) Dueling Network Architecture for better value estimation, (4) Prioritized Experience Replay for efficient sampling, and (5) Distributional RL (C51) for modeling return distributions. Each step is validated experimentally, with performance increasing from a baseline score of 212 to a final score of 383 with C51 (training maximum: 398). We provide detailed analysis of each algorithm's contribution, discuss implementation challenges including catastrophic forgetting and training stability, and present failure cases such as the N-step returns integration. All experiments were conducted under a constrained budget of 10 million agent steps (40 million environment frames).
+\end{abstract}
+
+\vspace{0.5cm}
+\noindent\textbf{Keywords:} Deep Reinforcement Learning, DQN, Double DQN, Dueling Networks, Prioritized Experience Replay, C51, Atari, Breakout
+
+% ============================================================================
+% 1. INTRODUCTION
+% ============================================================================
+\section{Introduction}
+
+Deep Reinforcement Learning has achieved remarkable success in learning to play Atari games directly from raw pixel inputs. The seminal work by Mnih et al.~\cite{mnih2013playing} demonstrated that a convolutional neural network trained with Q-learning could learn human-level policies for multiple Atari 2600 games.
+
+This project implements and evaluates a progression of algorithmic improvements to the original DQN, following the research timeline:
+
+\begin{enumerate}
+    \item \textbf{Step 0 - DQN Nature 2015}~\cite{mnih2015human}: Target network for training stability
+    \item \textbf{Step 1 - Double DQN}~\cite{van2016deep}: Decoupled action selection and evaluation
+    \item \textbf{Step 2 - Dueling Architecture}~\cite{wang2016dueling}: Separate value and advantage streams
+    \item \textbf{Step 3 - Prioritized Experience Replay}~\cite{schaul2015prioritized}: TD-error based sampling
+    \item \textbf{Step 4 - N-step Returns} (Failed): Multi-step bootstrapping
+    \item \textbf{Step 5 - C51 Distributional RL}~\cite{bellemare2017distributional}: Value distribution modeling
+\end{enumerate}
+
+Each improvement addresses specific limitations of its predecessors. We provide experimental results on Breakout, demonstrating performance gains at each step while documenting implementation challenges and failure modes.
+
+% ============================================================================
+% 2. BACKGROUND
+% ============================================================================
+\section{Background}
+
+\subsection{Deep Q-Networks}
+
+The Q-learning algorithm learns an action-value function $Q(s, a)$ that estimates the expected cumulative reward when taking action $a$ in state $s$ and following the optimal policy thereafter. DQN approximates this function using a deep neural network with parameters $\theta$:
+
+\begin{equation}
+    Q(s, a; \theta) \approx Q^*(s, a)
+\end{equation}
+
+The network is trained by minimizing the temporal difference (TD) error:
+
+\begin{equation}
+    \mathcal{L}(\theta) = \mathbb{E}\left[\left(r + \gamma \max_{a'} Q(s', a'; \theta^-) - Q(s, a; \theta)\right)^2\right]
+\end{equation}
+
+where $\theta^-$ are the parameters of a separate target network updated periodically to stabilize training.
+
+\subsection{Experience Replay}
+
+A replay buffer stores transitions $(s, a, r, s', \text{done})$ and samples random minibatches for training. This breaks temporal correlations and enables data reuse. The original DQN uses uniform sampling with a buffer capacity of 1 million transitions.
+
+% ============================================================================
+% 3. METHODOLOGY
+% ============================================================================
+\section{Methodology}
+
+\subsection{Preprocessing Pipeline}
+
+Following the Nature 2015 paper specifications, our preprocessing pipeline transforms raw Atari frames as follows:
+
+\begin{enumerate}
+    \item \textbf{Max pooling}: Take maximum pixel value over current and previous frame to handle flickering sprites
+    \item \textbf{Grayscale conversion}: Extract Y channel (luminance) from RGB
+    \item \textbf{Downsampling}: Resize to $84 \times 84$ using area interpolation
+    \item \textbf{Frame stacking}: Stack last 4 frames to capture temporal dynamics
+\end{enumerate}
+
+The resulting state representation has shape $(4, 84, 84)$.
+
+\subsection{Network Architecture}
+
+The base convolutional architecture follows Nature 2015:
+
+\begin{itemize}
+    \item Conv1: 32 filters, $8 \times 8$ kernel, stride 4, ReLU
+    \item Conv2: 64 filters, $4 \times 4$ kernel, stride 2, ReLU
+    \item Conv3: 64 filters, $3 \times 3$ kernel, stride 1, ReLU
+    \item Fully connected: 512 units, ReLU
+    \item Output: 4 units (one per action)
+\end{itemize}
+
+This architecture is modified in subsequent steps to incorporate Dueling streams and distributional outputs.
+
+\subsection{Training Configuration}
+
+All experiments use the following base hyperparameters:
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lc}
+\toprule
+\textbf{Parameter} & \textbf{Value} \\
+\midrule
+Replay buffer size & 1,000,000 \\
+Minibatch size & 32 \\
+Discount factor $\gamma$ & 0.99 \\
+Learning rate & 0.00025 (base) \\
+Frame skip & 4 \\
+Total training frames & 10,000,000 \\
+Target network update & 10,000 steps \\
+$\epsilon$ start/end & 1.0 / 0.1 \\
+$\epsilon$ decay frames & 1,000,000 \\
+\bottomrule
+\end{tabular}
+\caption{Base hyperparameters for all experiments}
+\label{tab:hyperparams}
+\end{table}
+
+% ============================================================================
+% 4. STEP 0: DQN NATURE 2015
+% ============================================================================
+\section{Step 0: DQN with Target Network (Nature 2015)}
+
+\subsection{Algorithm Description}
+
+The Nature 2015 paper~\cite{mnih2015human} introduced the target network, a crucial stabilization technique. The target network $Q(s, a; \theta^-)$ provides stable targets for TD learning, updated periodically by copying the online network weights.
+
+\subsection{Implementation Details}
+
+Key implementation aspects:
+\begin{itemize}
+    \item Target network updated every 10,000 agent steps
+    \item RMSProp optimizer with learning rate 0.00025
+    \item Training starts after 50,000 buffer samples
+    \item Reward clipping to $[-1, +1]$
+\end{itemize}
+
+\subsection{Results}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Results_2015_step0/train-mean_reward.png}
+\caption{Step 0 - Training reward (mean over last 100 episodes).}
+\label{fig:step0_train}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Results_2015_step0/eval-mean_reward.png}
+\caption{Step 0 - Evaluation reward. Best video score: 212.}
+\label{fig:step0_eval}
+\end{figure}
+
+\subsection{Limitations}
+
+The main limitation is \textbf{overestimation bias}: the max operator in Q-learning consistently overestimates action values, leading to suboptimal policies. This motivates Double DQN.
+
+% ============================================================================
+% 5. STEP 1: DOUBLE DQN
+% ============================================================================
+\section{Step 1: Double DQN}
+
+\subsection{Algorithm Description}
+
+Van Hasselt et al.~\cite{van2016deep} proposed decoupling action selection from action evaluation to reduce overestimation:
+
+\begin{equation}
+    Y = r + \gamma Q\left(s', \argmax_{a'} Q(s', a'; \theta); \theta^-\right)
+\end{equation}
+
+The online network $\theta$ selects the best action, while the target network $\theta^-$ evaluates it.
+
+\subsection{Implementation}
+
+The modification is minimal: in the TD target computation, use the online network for action selection and the target network for value estimation.
+
+\subsection{Results}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.1\textwidth]{Results_DQN_step1/train-mean_reward.png}
+\caption{Step 1 - Training reward (mean over last 100 episodes).}
+\label{fig:step1_train}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.1\textwidth]{Results_DQN_step1/eval-mean_reward.png}
+\caption{Step 1 - Evaluation reward. Best video score: 267 (+26\% vs Step 0).}
+\label{fig:step1_eval}
+\end{figure}
+
+The score improvement from 212 to 267 (+26\%) validates the effectiveness of reducing overestimation bias.
+
+% ============================================================================
+% 6. STEP 2: DUELING ARCHITECTURE
+% ============================================================================
+\section{Step 2: Dueling Network Architecture}
+
+\subsection{Algorithm Description}
+
+Wang et al.~\cite{wang2016dueling} proposed separating the value function $V(s)$ from the advantage function $A(s, a)$:
+
+\begin{equation}
+    Q(s, a) = V(s) + \left(A(s, a) - \frac{1}{|\mathcal{A}|}\sum_{a'} A(s, a')\right)
+\end{equation}
+
+This decomposition allows the network to learn which states are valuable independently of action choices.
+
+\subsection{Architecture Modification}
+
+After the convolutional layers, we split into two streams:
+\begin{itemize}
+    \item \textbf{Value stream}: FC(512) $\rightarrow$ ReLU $\rightarrow$ FC(1)
+    \item \textbf{Advantage stream}: FC(512) $\rightarrow$ ReLU $\rightarrow$ FC(num\_actions)
+\end{itemize}
+
+\subsection{Results}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Results_2016_step2/train-mean_reward.png}
+\caption{Step 2 - Training reward (mean over last 100 episodes).}
+\label{fig:step2_train}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Results_2016_step2/eval-mean_reward.png}
+\caption{Step 2 - Evaluation reward. Best video score: 380 (+42\% vs Step 1).}
+\label{fig:step2_eval}
+\end{figure}
+
+The Dueling architecture provides a significant boost (+42\%), demonstrating the benefit of explicit value-advantage decomposition.
+
+% ============================================================================
+% 7. STEP 3: PRIORITIZED EXPERIENCE REPLAY
+% ============================================================================
+\section{Step 3: Prioritized Experience Replay}
+
+\subsection{Algorithm Description}
+
+Schaul et al.~\cite{schaul2015prioritized} proposed sampling transitions based on their TD error magnitude:
+
+\begin{equation}
+    P(i) = \frac{p_i^\alpha}{\sum_k p_k^\alpha}, \quad p_i = |\delta_i| + \epsilon
+\end{equation}
+
+where $\delta_i$ is the TD error. To correct the introduced bias, importance sampling weights are applied:
+
+\begin{equation}
+    w_i = \left(\frac{1}{N \cdot P(i)}\right)^\beta
+\end{equation}
+
+with $\beta$ annealed from 0.4 to 1.0 during training.
+
+\subsection{Implementation: SumTree Data Structure}
+
+Efficient sampling requires a SumTree data structure enabling:
+\begin{itemize}
+    \item $O(\log n)$ sampling based on cumulative priorities
+    \item $O(\log n)$ priority updates
+\end{itemize}
+
+\subsection{Hyperparameters}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lc}
+\toprule
+\textbf{Parameter} & \textbf{Value} \\
+\midrule
+Priority exponent $\alpha$ & 0.5 \\
+Initial IS weight $\beta$ & 0.4 \\
+$\beta$ annealing frames & 10,000,000 \\
+Priority $\epsilon$ & $10^{-6}$ \\
+Learning rate & 0.0000625 \\
+\bottomrule
+\end{tabular}
+\caption{PER hyperparameters (following Rainbow paper recommendations)}
+\end{table}
+
+\textbf{Note}: The learning rate is reduced to $\frac{0.00025}{4}$ as recommended in the Rainbow paper to compensate for the increased gradient variance from importance sampling.
+
+\subsection{Results}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Results_2015_step3/train-mean_reward.png}
+\caption{Step 3 - Training reward (mean over last 100 episodes).}
+\label{fig:step3_train}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Results_2015_step3/eval-mean_reward.png}
+\caption{Step 3 - Evaluation reward. Best video score: 324.}
+\label{fig:step3_eval}
+\end{figure}
+
+While the peak score decreased slightly from Step 2 (380 $\rightarrow$ 324), the training is \textbf{more stable} and the agent maintains consistent performance throughout training, avoiding the collapse observed in Step 2's final phase.
+
+% ============================================================================
+% 8. STEP 4: N-STEP RETURNS (FAILED)
+% ============================================================================
+\section{Step 4: N-step Returns (Failed Experiment)}
+
+\subsection{Algorithm Description}
+
+N-step returns accumulate rewards over multiple steps before bootstrapping:
+
+\begin{equation}
+    R_t^{(n)} = \sum_{k=0}^{n-1} \gamma^k r_{t+k} + \gamma^n \max_{a'} Q(s_{t+n}, a')
+\end{equation}
+
+This reduces bias at the cost of increased variance.
+
+\subsection{Implementation}
+
+We implemented a deque-based buffer to accumulate $n=3$ consecutive transitions before computing the multi-step return and storing in the replay buffer.
+
+\subsection{Failure Analysis}
+
+Despite following the Rainbow paper specifications, the N-step implementation led to training instability:
+
+\begin{itemize}
+    \item \textbf{Learning rate mismatch}: The reduced LR for PER ($\frac{0.00025}{4}$) may be too aggressive when combined with N-step's higher-variance returns
+    \item \textbf{Priority calculation}: N-step TD errors have different magnitudes, potentially disrupting the PER sampling distribution
+    \item \textbf{Episode boundary handling}: Edge cases at episode termination introduced subtle bugs
+\end{itemize}
+
+\textbf{Decision}: N-step was disabled for the final configuration. Future work should investigate the interaction between PER priorities and N-step returns.
+
+% ============================================================================
+% 9. STEP 5: C51 DISTRIBUTIONAL RL
+% ============================================================================
+\section{Step 5: C51 Distributional RL}
+
+\subsection{Algorithm Description}
+
+Bellemare et al.~\cite{bellemare2017distributional} proposed modeling the full distribution of returns rather than just the expected value. C51 uses 51 atoms to discretize the return distribution over $[V_{\min}, V_{\max}]$:
+
+\begin{equation}
+    Z(s, a) = \sum_{i=0}^{50} p_i(s, a) \cdot z_i, \quad z_i = V_{\min} + i \cdot \Delta z
+\end{equation}
+
+The network outputs a probability distribution over atoms for each action.
+
+\subsection{Bellman Update}
+
+The distributional Bellman update projects the target distribution onto the support:
+
+\begin{equation}
+    \hat{T}z_i = r + \gamma z_i
+\end{equation}
+
+clipped to $[V_{\min}, V_{\max}]$ and distributed to neighboring atoms.
+
+\subsection{Loss Function}
+
+C51 minimizes the KL divergence between the projected target distribution and the predicted distribution:
+
+\begin{equation}
+    \mathcal{L} = -\sum_i m_i \log p_i(s, a)
+\end{equation}
+
+where $m$ is the projected target distribution.
+
+\subsection{Configuration}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lc}
+\toprule
+\textbf{Parameter} & \textbf{Value} \\
+\midrule
+Number of atoms & 51 \\
+$V_{\min}$ & -10 \\
+$V_{\max}$ & +10 \\
+$\epsilon$ decay frames & 250,000 \\
+Final $\epsilon$ & 0.01 \\
+\bottomrule
+\end{tabular}
+\caption{C51 hyperparameters}
+\end{table}
+
+\subsection{Results}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{step5_c51/train_mean.png}
+\caption{Step 5 - Training reward (mean over last 100 episodes).}
+\label{fig:step5_train}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{step5_c51/eval_mean.png}
+\caption{Step 5 - Evaluation reward. Best video score: 383 (+0.8\% vs Step 2). Training max: 398.}
+\label{fig:step5_eval}
+\end{figure}
+
+C51 achieves the highest score of the project with a video score of \textbf{383} and a training maximum of \textbf{398}, surpassing Step 2's record of 380. The final configuration combines:
+\begin{itemize}
+    \item Double DQN (action selection/evaluation decoupling)
+    \item Dueling Architecture (value/advantage separation)
+    \item Prioritized Experience Replay (efficient sampling)
+    \item C51 Distributional outputs (return distribution modeling)
+\end{itemize}
+
+\subsubsection{Stability vs Peak Performance}
+
+A key observation is that C51 exhibits \textbf{significantly lower variance} compared to Step 2 (Dueling). While Step 2 produced highly inconsistent results (scores ranging from 30-50 to occasionally 380), C51 maintains consistent performance with typical scores between 70-200 and rarely drops below 70.
+
+This stability stems from C51's distributional approach: by modeling the full return distribution rather than just the expected value, the agent makes \textbf{risk-aware decisions}. It learns not only what rewards to expect, but also the uncertainty around those expectations. This leads to more conservative, reliable play at the cost of fewer "lucky" high-variance episodes.
+
+For practical applications, this consistency is often preferable to high variance, as it provides more predictable agent behavior.
+
+% ============================================================================
+% 10. COMPARATIVE ANALYSIS
+% ============================================================================
+\section{Comparative Analysis}
+
+\subsection{Performance Summary}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lccc}
+\toprule
+\textbf{Step} & \textbf{Algorithm} & \textbf{Best Score} & \textbf{Improvement} \\
+\midrule
+0 & DQN Nature 2015 & 212 & Baseline \\
+1 & + Double DQN & 267 & +26\% \\
+2 & + Dueling & 380 & +42\% \\
+3 & + PER & 324 & -15\%$^*$ \\
+4 & + N-step & --- & Failed \\
+5 & + C51 & \textbf{383} & +0.8\%$^\dagger$ \\
+\bottomrule
+\end{tabular}
+\caption{Performance progression across steps. $^*$PER trades peak performance for stability. $^\dagger$Training max reached 398.}
+\label{tab:comparison}
+\end{table}
+
+\subsection{Training Curves Comparison}
+
+Figure~\ref{fig:comparison_train} shows the training reward progression for all implemented steps. The smoothed curves reveal distinct learning dynamics for each algorithm.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/comparison_train.png}
+\caption{Training reward comparison across all DQN improvements. Curves are smoothed with exponential moving average ($\alpha=0.9$) for clarity.}
+\label{fig:comparison_train}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/comparison_eval.png}
+\caption{Evaluation reward comparison. Curves are smoothed for clarity.}
+\label{fig:comparison_eval}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/comparison_scores.png}
+\caption{Best video scores achieved by each DQN variant.}
+\label{fig:comparison_scores}
+\end{figure}
+
+\subsection{Training Dynamics}
+
+Each algorithmic improvement affects training dynamics differently:
+
+\begin{itemize}
+    \item \textbf{Double DQN}: Reduces Q-value overestimation, leading to more conservative but accurate policies
+    \item \textbf{Dueling}: Faster learning in states where action choice matters less
+    \item \textbf{PER}: Focus on "difficult" transitions accelerates early learning but requires careful learning rate tuning
+    \item \textbf{C51}: Models the full return distribution, enabling better risk-aware decisions with lower variance
+\end{itemize}
+
+\subsubsection{Catastrophic Forgetting in Steps 0-2}
+
+An interesting observation across Steps 0, 1, and 2 is the occurrence of \textbf{catastrophic forgetting} toward the end of training. After reaching peak performance around 6-8M frames, the agents' scores begin to decline. This phenomenon occurs because the replay buffer (limited to 1M transitions) gradually fills with newer experiences, pushing out the transitions that taught the agent its best strategies.
+
+This is particularly visible in Step 2 (Dueling), where performance becomes highly unstable after the peak, oscillating between very low scores (30-50) and occasional high scores (300+). The agent effectively "forgets" consistent play while occasionally rediscovering good strategies.
+
+\subsubsection{PER and Limited Training Budget}
+
+Step 3 (PER) shows notably \textbf{stable growth} throughout training without the collapse observed in earlier steps. The prioritized sampling mechanism helps maintain focus on important transitions. However, the 10M frame budget may be insufficient for PER to fully converge---the learning curve suggests continued improvement would occur with additional training time.
+
+\subsubsection{C51 Stability}
+
+Step 5 (C51) demonstrates the most stable training curve, with consistent performance between R(100) of 70-110 throughout most of training. The distributional approach appears to mitigate catastrophic forgetting by learning more robust value representations that generalize better across the state space.
+
+% ============================================================================
+% 11. IMPLEMENTATION CHALLENGES
+% ============================================================================
+\section{Implementation Challenges}
+
+\subsection{Breakout-Specific Issues}
+
+\textbf{Fire-on-reset}: Breakout requires the agent to press "FIRE" (action 1) to launch the ball. Without explicit handling, NoisyNets exploration may never discover this, leading to zero rewards. Solution: Force action 1 at episode start and after each life loss.
+
+\textbf{Life loss handling}: The agent must re-fire after losing a life. We detect life loss via the \texttt{info['lives']} counter and automatically trigger action 1.
+
+\subsection{torch.compile Incompatibility}
+
+PyTorch 2.0's \texttt{torch.compile} provides significant speedups but is incompatible with:
+\begin{itemize}
+    \item \textbf{NoisyNet}: Dynamic noise regeneration causes graph breaks
+    \item \textbf{C51}: Dynamic tensor views in distributional projection
+\end{itemize}
+
+Solution: Disable \texttt{torch.compile} when using these components.
+
+\subsection{PER Gradient Famine}
+
+Combining PER's importance sampling weights with a reduced learning rate can cause "gradient famine" where effective learning rates become too small. Symptoms: flat reward curves, scores stuck near zero.
+
+Solution: Carefully tune the learning rate and ensure priorities are never zero (add $\epsilon$).
+
+% ============================================================================
+% 12. CONCLUSION
+% ============================================================================
+\section{Conclusion}
+
+We presented a progressive implementation of Deep RL algorithms for Atari Breakout, validating each improvement step experimentally. Key findings:
+
+\begin{enumerate}
+    \item \textbf{Double DQN} provides consistent improvements with minimal implementation cost (+26\%)
+    \item \textbf{Dueling Architecture} yields the largest single-step improvement (+42\%)
+    \item \textbf{PER} improves training stability but requires careful hyperparameter tuning; would benefit from longer training
+    \item \textbf{N-step returns} require further investigation for proper PER integration
+    \item \textbf{C51} achieves the best overall performance (383 video, 398 training max) with significantly improved stability compared to earlier steps
+\end{enumerate}
+
+The final C51 configuration successfully combines Double DQN, Dueling, PER, and distributional RL to achieve state-of-the-art performance on our 10M frame budget. Notably, C51's distributional approach provides more consistent performance with lower variance, making it more suitable for practical applications where reliability is important.
+
+All code is available in the accompanying repository with documented configurations for each step.
+
+% ============================================================================
+% REFERENCES
+% ============================================================================
+\bibliographystyle{plainnat}
+\begin{thebibliography}{10}
+
+\bibitem{mnih2013playing}
+Volodymyr Mnih, Koray Kavukcuoglu, David Silver, Alex Graves, Ioannis Antonoglou, Daan Wierstra, and Martin Riedmiller.
+\newblock Playing Atari with Deep Reinforcement Learning.
+\newblock \emph{arXiv preprint arXiv:1312.5602}, 2013.
+
+\bibitem{mnih2015human}
+Volodymyr Mnih, Koray Kavukcuoglu, David Silver, Andrei A. Rusu, Joel Veness, Marc G. Bellemare, Alex Graves, Martin Riedmiller, Andreas K. Fidjeland, Georg Ostrovski, Stig Petersen, Charles Beattie, Amir Sadik, Ioannis Antonoglou, Helen King, Dharshan Kumaran, Daan Wierstra, Shane Legg, and Demis Hassabis.
+\newblock Human-level control through deep reinforcement learning.
+\newblock \emph{Nature}, 518(7540):529--533, 2015.
+
+\bibitem{van2016deep}
+Hado van Hasselt, Arthur Guez, and David Silver.
+\newblock Deep Reinforcement Learning with Double Q-learning.
+\newblock \emph{arXiv preprint arXiv:1509.06461}, 2015.
+
+\bibitem{wang2016dueling}
+Ziyu Wang, Tom Schaul, Matteo Hessel, Hado van Hasselt, Marc Lanctot, and Nando de Freitas.
+\newblock Dueling Network Architectures for Deep Reinforcement Learning.
+\newblock \emph{arXiv preprint arXiv:1511.06581}, 2015.
+
+\bibitem{schaul2015prioritized}
+Tom Schaul, John Quan, Ioannis Antonoglou, and David Silver.
+\newblock Prioritized Experience Replay.
+\newblock \emph{arXiv preprint arXiv:1511.05952}, 2015.
+
+\bibitem{bellemare2017distributional}
+Marc G. Bellemare, Will Dabney, and R\'{e}mi Munos.
+\newblock A Distributional Perspective on Reinforcement Learning.
+\newblock \emph{arXiv preprint arXiv:1707.06887}, 2017.
+
+\bibitem{hessel2018rainbow}
+Matteo Hessel, Joseph Modayil, Hado van Hasselt, Tom Schaul, Georg Ostrovski, Will Dabney, Dan Horgan, Bilal Piot, Mohammad Azar, and David Silver.
+\newblock Rainbow: Combining Improvements in Deep Reinforcement Learning.
+\newblock \emph{arXiv preprint arXiv:1710.02298}, 2017.
+
+\bibitem{fortunato2018noisy}
+Meire Fortunato, Mohammad Gheshlaghi Azar, Bilal Piot, Jacob Menick, Ian Osband, Alex Graves, Vlad Mnih, R\'{e}mi Munos, Demis Hassabis, Olivier Pietquin, Charles Blundell, and Shane Legg.
+\newblock Noisy Networks for Exploration.
+\newblock \emph{arXiv preprint arXiv:1706.10295}, 2017.
+
+\end{thebibliography}
+
+% ============================================================================
+% APPENDIX
+% ============================================================================
+\appendix
+
+\section{Repository Structure}
+
+\begin{verbatim}
+RL_project/
++-- src/
+|   +-- preprocessing.py
+|   +-- network.py
+|   +-- agent.py
+|   +-- replay_buffer.py
+|   +-- prioritized_replay_buffer.py
+|   +-- sumtree.py
+|   +-- config.py
++-- train.py
++-- evaluate.py
++-- record_video.py
++-- papers/
+|   +-- step0_dqn/
+|   +-- step1_double_dqn/
+|   +-- step2_dueling/
+|   +-- step3_per/
+|   +-- step4_nstep_failed/
+|   +-- step5_c51/
++-- best_demo.mp4
++-- report.pdf
+\end{verbatim}
+
+\section{Hardware Configuration}
+
+All experiments were conducted on:
+\begin{itemize}
+    \item GPU: NVIDIA RTX 5070 Ti
+    \item CPU: Intel Core Ultra 9
+    \item Training time per run: $\sim$9 hours (10M frames)
+\end{itemize}
+
+\end{document}
+

@@ -1,0 +1,1315 @@
+Training DQN on ALE/Breakout-v5
+Device: cuda
+Total agent steps: 10,000,000 (40,000,000 real frames)
+Replay buffer size: 1,000,000
+Update frequency: 1 (1 update per agent step)
+--------------------------------------------------
+Frame 10,000/10,000,000 steps (40,000 real frames) | Episode 54 | Epsilon 0.991 | Buffer 10,000 | FPS 1391 | Reward(100ep) 1.30
+Frame 20,000/10,000,000 steps (80,000 real frames) | Episode 108 | Epsilon 0.982 | Buffer 20,000 | FPS 1830 | Reward(100ep) 1.18
+Frame 30,000/10,000,000 steps (120,000 real frames) | Episode 161 | Epsilon 0.973 | Buffer 30,000 | FPS 2038 | Reward(100ep) 1.28
+Frame 40,000/10,000,000 steps (160,000 real frames) | Episode 213 | Epsilon 0.964 | Buffer 40,000 | FPS 2165 | Reward(100ep) 1.46
+Frame 50,000/10,000,000 steps (200,000 real frames) | Episode 268 | Epsilon 0.955 | Buffer 50,000 | FPS 1859 | Reward(100ep) 1.28
+Evaluation at 50,000 frames: 0.80
+Frame 60,000/10,000,000 steps (240,000 real frames) | Episode 315 | Epsilon 0.946 | Buffer 60,000 | FPS 1127 | Reward(100ep) 1.52
+Frame 70,000/10,000,000 steps (280,000 real frames) | Episode 368 | Epsilon 0.937 | Buffer 70,000 | FPS 889 | Reward(100ep) 1.59
+Frame 80,000/10,000,000 steps (320,000 real frames) | Episode 423 | Epsilon 0.928 | Buffer 80,000 | FPS 766 | Reward(100ep) 1.29
+Frame 90,000/10,000,000 steps (360,000 real frames) | Episode 478 | Epsilon 0.919 | Buffer 90,000 | FPS 691 | Reward(100ep) 1.21
+Frame 100,000/10,000,000 steps (400,000 real frames) | Episode 528 | Epsilon 0.910 | Buffer 100,000 | FPS 642 | Reward(100ep) 1.46
+Checkpoint saved: checkpoints/checkpoint_100000.pth
+Evaluation at 100,000 frames: 1.80
+Frame 110,000/10,000,000 steps (440,000 real frames) | Episode 578 | Epsilon 0.901 | Buffer 110,000 | FPS 594 | Reward(100ep) 1.67
+Frame 120,000/10,000,000 steps (480,000 real frames) | Episode 631 | Epsilon 0.892 | Buffer 120,000 | FPS 569 | Reward(100ep) 1.48
+Frame 130,000/10,000,000 steps (520,000 real frames) | Episode 681 | Epsilon 0.883 | Buffer 130,000 | FPS 549 | Reward(100ep) 1.61
+Frame 140,000/10,000,000 steps (560,000 real frames) | Episode 735 | Epsilon 0.874 | Buffer 140,000 | FPS 533 | Reward(100ep) 1.50
+Frame 150,000/10,000,000 steps (600,000 real frames) | Episode 783 | Epsilon 0.865 | Buffer 150,000 | FPS 519 | Reward(100ep) 1.67
+Evaluation at 150,000 frames: 3.10
+Frame 160,000/10,000,000 steps (640,000 real frames) | Episode 834 | Epsilon 0.856 | Buffer 160,000 | FPS 504 | Reward(100ep) 1.86
+Frame 170,000/10,000,000 steps (680,000 real frames) | Episode 884 | Epsilon 0.847 | Buffer 170,000 | FPS 495 | Reward(100ep) 1.71
+Frame 180,000/10,000,000 steps (720,000 real frames) | Episode 938 | Epsilon 0.838 | Buffer 180,000 | FPS 487 | Reward(100ep) 1.50
+Frame 190,000/10,000,000 steps (760,000 real frames) | Episode 987 | Epsilon 0.829 | Buffer 190,000 | FPS 480 | Reward(100ep) 1.51
+Frame 200,000/10,000,000 steps (800,000 real frames) | Episode 1041 | Epsilon 0.820 | Buffer 200,000 | FPS 474 | Reward(100ep) 1.55
+Checkpoint saved: checkpoints/checkpoint_200000.pth
+Evaluation at 200,000 frames: 0.10
+Frame 210,000/10,000,000 steps (840,000 real frames) | Episode 1094 | Epsilon 0.811 | Buffer 210,000 | FPS 468 | Reward(100ep) 1.34
+Frame 220,000/10,000,000 steps (880,000 real frames) | Episode 1147 | Epsilon 0.802 | Buffer 220,000 | FPS 463 | Reward(100ep) 1.38
+Frame 230,000/10,000,000 steps (920,000 real frames) | Episode 1201 | Epsilon 0.793 | Buffer 230,000 | FPS 458 | Reward(100ep) 1.29
+Frame 240,000/10,000,000 steps (960,000 real frames) | Episode 1256 | Epsilon 0.784 | Buffer 240,000 | FPS 455 | Reward(100ep) 1.26
+Frame 250,000/10,000,000 steps (1,000,000 real frames) | Episode 1301 | Epsilon 0.775 | Buffer 250,000 | FPS 451 | Reward(100ep) 1.67
+Evaluation at 250,000 frames: 0.50
+Frame 260,000/10,000,000 steps (1,040,000 real frames) | Episode 1354 | Epsilon 0.766 | Buffer 260,000 | FPS 447 | Reward(100ep) 1.79
+Frame 270,000/10,000,000 steps (1,080,000 real frames) | Episode 1404 | Epsilon 0.757 | Buffer 270,000 | FPS 444 | Reward(100ep) 1.51
+Frame 280,000/10,000,000 steps (1,120,000 real frames) | Episode 1460 | Epsilon 0.748 | Buffer 280,000 | FPS 441 | Reward(100ep) 1.23
+Frame 290,000/10,000,000 steps (1,160,000 real frames) | Episode 1514 | Epsilon 0.739 | Buffer 290,000 | FPS 438 | Reward(100ep) 1.24
+Frame 300,000/10,000,000 steps (1,200,000 real frames) | Episode 1563 | Epsilon 0.730 | Buffer 300,000 | FPS 436 | Reward(100ep) 1.65
+Checkpoint saved: checkpoints/checkpoint_300000.pth
+Evaluation at 300,000 frames: 0.50
+Frame 310,000/10,000,000 steps (1,240,000 real frames) | Episode 1618 | Epsilon 0.721 | Buffer 310,000 | FPS 433 | Reward(100ep) 1.50
+Frame 320,000/10,000,000 steps (1,280,000 real frames) | Episode 1668 | Epsilon 0.712 | Buffer 320,000 | FPS 431 | Reward(100ep) 1.57
+Frame 330,000/10,000,000 steps (1,320,000 real frames) | Episode 1721 | Epsilon 0.703 | Buffer 330,000 | FPS 429 | Reward(100ep) 1.57
+Frame 340,000/10,000,000 steps (1,360,000 real frames) | Episode 1775 | Epsilon 0.694 | Buffer 340,000 | FPS 427 | Reward(100ep) 1.25
+Frame 350,000/10,000,000 steps (1,400,000 real frames) | Episode 1829 | Epsilon 0.685 | Buffer 350,000 | FPS 426 | Reward(100ep) 1.31
+Evaluation at 350,000 frames: 1.80
+Frame 360,000/10,000,000 steps (1,440,000 real frames) | Episode 1883 | Epsilon 0.676 | Buffer 360,000 | FPS 423 | Reward(100ep) 1.32
+Frame 370,000/10,000,000 steps (1,480,000 real frames) | Episode 1932 | Epsilon 0.667 | Buffer 370,000 | FPS 421 | Reward(100ep) 1.51
+Frame 380,000/10,000,000 steps (1,520,000 real frames) | Episode 1987 | Epsilon 0.658 | Buffer 380,000 | FPS 420 | Reward(100ep) 1.48
+Frame 390,000/10,000,000 steps (1,560,000 real frames) | Episode 2037 | Epsilon 0.649 | Buffer 390,000 | FPS 418 | Reward(100ep) 1.29
+Frame 400,000/10,000,000 steps (1,600,000 real frames) | Episode 2087 | Epsilon 0.640 | Buffer 400,000 | FPS 417 | Reward(100ep) 1.45
+Checkpoint saved: checkpoints/checkpoint_400000.pth
+Evaluation at 400,000 frames: 0.00
+Frame 410,000/10,000,000 steps (1,640,000 real frames) | Episode 2141 | Epsilon 0.631 | Buffer 410,000 | FPS 415 | Reward(100ep) 1.36
+Frame 420,000/10,000,000 steps (1,680,000 real frames) | Episode 2189 | Epsilon 0.622 | Buffer 420,000 | FPS 414 | Reward(100ep) 1.40
+Frame 430,000/10,000,000 steps (1,720,000 real frames) | Episode 2240 | Epsilon 0.613 | Buffer 430,000 | FPS 413 | Reward(100ep) 1.48
+Frame 440,000/10,000,000 steps (1,760,000 real frames) | Episode 2292 | Epsilon 0.604 | Buffer 440,000 | FPS 412 | Reward(100ep) 1.39
+Frame 450,000/10,000,000 steps (1,800,000 real frames) | Episode 2343 | Epsilon 0.595 | Buffer 450,000 | FPS 411 | Reward(100ep) 1.40
+Evaluation at 450,000 frames: 0.20
+Frame 460,000/10,000,000 steps (1,840,000 real frames) | Episode 2396 | Epsilon 0.586 | Buffer 460,000 | FPS 410 | Reward(100ep) 1.39
+Frame 470,000/10,000,000 steps (1,880,000 real frames) | Episode 2457 | Epsilon 0.577 | Buffer 470,000 | FPS 409 | Reward(100ep) 1.06
+Frame 480,000/10,000,000 steps (1,920,000 real frames) | Episode 2507 | Epsilon 0.568 | Buffer 480,000 | FPS 408 | Reward(100ep) 1.41
+Frame 490,000/10,000,000 steps (1,960,000 real frames) | Episode 2558 | Epsilon 0.559 | Buffer 490,000 | FPS 407 | Reward(100ep) 1.85
+Frame 500,000/10,000,000 steps (2,000,000 real frames) | Episode 2612 | Epsilon 0.550 | Buffer 500,000 | FPS 406 | Reward(100ep) 1.60
+Checkpoint saved: checkpoints/checkpoint_500000.pth
+Evaluation at 500,000 frames: 1.40
+Frame 510,000/10,000,000 steps (2,040,000 real frames) | Episode 2665 | Epsilon 0.541 | Buffer 510,000 | FPS 405 | Reward(100ep) 1.49
+Frame 520,000/10,000,000 steps (2,080,000 real frames) | Episode 2721 | Epsilon 0.532 | Buffer 520,000 | FPS 404 | Reward(100ep) 1.41
+Frame 530,000/10,000,000 steps (2,120,000 real frames) | Episode 2776 | Epsilon 0.523 | Buffer 530,000 | FPS 403 | Reward(100ep) 1.29
+Frame 540,000/10,000,000 steps (2,160,000 real frames) | Episode 2831 | Epsilon 0.514 | Buffer 540,000 | FPS 402 | Reward(100ep) 1.38
+Frame 550,000/10,000,000 steps (2,200,000 real frames) | Episode 2890 | Epsilon 0.505 | Buffer 550,000 | FPS 402 | Reward(100ep) 1.19
+Evaluation at 550,000 frames: 0.80
+Frame 560,000/10,000,000 steps (2,240,000 real frames) | Episode 2947 | Epsilon 0.496 | Buffer 560,000 | FPS 401 | Reward(100ep) 1.30
+Frame 570,000/10,000,000 steps (2,280,000 real frames) | Episode 3005 | Epsilon 0.487 | Buffer 570,000 | FPS 400 | Reward(100ep) 1.30
+Frame 580,000/10,000,000 steps (2,320,000 real frames) | Episode 3061 | Epsilon 0.478 | Buffer 580,000 | FPS 399 | Reward(100ep) 1.27
+Frame 590,000/10,000,000 steps (2,360,000 real frames) | Episode 3120 | Epsilon 0.469 | Buffer 590,000 | FPS 398 | Reward(100ep) 1.24
+Frame 600,000/10,000,000 steps (2,400,000 real frames) | Episode 3178 | Epsilon 0.460 | Buffer 600,000 | FPS 398 | Reward(100ep) 1.24
+Checkpoint saved: checkpoints/checkpoint_600000.pth
+Evaluation at 600,000 frames: 0.80
+Frame 610,000/10,000,000 steps (2,440,000 real frames) | Episode 3237 | Epsilon 0.451 | Buffer 610,000 | FPS 397 | Reward(100ep) 1.18
+Frame 620,000/10,000,000 steps (2,480,000 real frames) | Episode 3293 | Epsilon 0.442 | Buffer 620,000 | FPS 396 | Reward(100ep) 1.28
+Frame 630,000/10,000,000 steps (2,520,000 real frames) | Episode 3351 | Epsilon 0.433 | Buffer 630,000 | FPS 395 | Reward(100ep) 1.18
+Frame 640,000/10,000,000 steps (2,560,000 real frames) | Episode 3408 | Epsilon 0.424 | Buffer 640,000 | FPS 395 | Reward(100ep) 1.29
+Frame 650,000/10,000,000 steps (2,600,000 real frames) | Episode 3465 | Epsilon 0.415 | Buffer 650,000 | FPS 394 | Reward(100ep) 1.28
+Evaluation at 650,000 frames: 0.60
+Frame 660,000/10,000,000 steps (2,640,000 real frames) | Episode 3525 | Epsilon 0.406 | Buffer 660,000 | FPS 393 | Reward(100ep) 1.27
+Frame 670,000/10,000,000 steps (2,680,000 real frames) | Episode 3579 | Epsilon 0.397 | Buffer 670,000 | FPS 393 | Reward(100ep) 1.30
+Frame 680,000/10,000,000 steps (2,720,000 real frames) | Episode 3637 | Epsilon 0.388 | Buffer 680,000 | FPS 392 | Reward(100ep) 1.31
+Frame 690,000/10,000,000 steps (2,760,000 real frames) | Episode 3695 | Epsilon 0.379 | Buffer 690,000 | FPS 392 | Reward(100ep) 1.16
+Frame 700,000/10,000,000 steps (2,800,000 real frames) | Episode 3748 | Epsilon 0.370 | Buffer 700,000 | FPS 391 | Reward(100ep) 1.39
+Checkpoint saved: checkpoints/checkpoint_700000.pth
+Evaluation at 700,000 frames: 1.80
+Frame 710,000/10,000,000 steps (2,840,000 real frames) | Episode 3795 | Epsilon 0.361 | Buffer 710,000 | FPS 391 | Reward(100ep) 1.74
+Frame 720,000/10,000,000 steps (2,880,000 real frames) | Episode 3838 | Epsilon 0.352 | Buffer 720,000 | FPS 390 | Reward(100ep) 1.83
+Frame 730,000/10,000,000 steps (2,920,000 real frames) | Episode 3882 | Epsilon 0.343 | Buffer 730,000 | FPS 390 | Reward(100ep) 1.88
+Frame 740,000/10,000,000 steps (2,960,000 real frames) | Episode 3928 | Epsilon 0.334 | Buffer 740,000 | FPS 389 | Reward(100ep) 1.60
+Frame 750,000/10,000,000 steps (3,000,000 real frames) | Episode 3969 | Epsilon 0.325 | Buffer 750,000 | FPS 388 | Reward(100ep) 1.75
+Evaluation at 750,000 frames: 1.40
+Frame 760,000/10,000,000 steps (3,040,000 real frames) | Episode 4009 | Epsilon 0.316 | Buffer 760,000 | FPS 387 | Reward(100ep) 2.08
+Frame 770,000/10,000,000 steps (3,080,000 real frames) | Episode 4050 | Epsilon 0.307 | Buffer 770,000 | FPS 387 | Reward(100ep) 2.25
+Frame 780,000/10,000,000 steps (3,120,000 real frames) | Episode 4088 | Epsilon 0.298 | Buffer 780,000 | FPS 386 | Reward(100ep) 2.42
+Frame 790,000/10,000,000 steps (3,160,000 real frames) | Episode 4127 | Epsilon 0.289 | Buffer 790,000 | FPS 386 | Reward(100ep) 2.31
+Frame 800,000/10,000,000 steps (3,200,000 real frames) | Episode 4165 | Epsilon 0.280 | Buffer 800,000 | FPS 385 | Reward(100ep) 2.25
+Checkpoint saved: checkpoints/checkpoint_800000.pth
+Evaluation at 800,000 frames: 3.00
+Frame 810,000/10,000,000 steps (3,240,000 real frames) | Episode 4205 | Epsilon 0.271 | Buffer 810,000 | FPS 384 | Reward(100ep) 2.30
+Frame 820,000/10,000,000 steps (3,280,000 real frames) | Episode 4247 | Epsilon 0.262 | Buffer 820,000 | FPS 384 | Reward(100ep) 1.76
+Frame 830,000/10,000,000 steps (3,320,000 real frames) | Episode 4283 | Epsilon 0.253 | Buffer 830,000 | FPS 384 | Reward(100ep) 2.04
+Frame 840,000/10,000,000 steps (3,360,000 real frames) | Episode 4324 | Epsilon 0.244 | Buffer 840,000 | FPS 383 | Reward(100ep) 2.67
+Frame 850,000/10,000,000 steps (3,400,000 real frames) | Episode 4369 | Epsilon 0.235 | Buffer 850,000 | FPS 383 | Reward(100ep) 2.63
+Evaluation at 850,000 frames: 2.10
+Frame 860,000/10,000,000 steps (3,440,000 real frames) | Episode 4414 | Epsilon 0.226 | Buffer 860,000 | FPS 382 | Reward(100ep) 2.44
+Frame 870,000/10,000,000 steps (3,480,000 real frames) | Episode 4462 | Epsilon 0.217 | Buffer 870,000 | FPS 381 | Reward(100ep) 2.42
+Frame 880,000/10,000,000 steps (3,520,000 real frames) | Episode 4511 | Epsilon 0.208 | Buffer 880,000 | FPS 381 | Reward(100ep) 2.21
+Frame 890,000/10,000,000 steps (3,560,000 real frames) | Episode 4564 | Epsilon 0.199 | Buffer 890,000 | FPS 380 | Reward(100ep) 1.91
+Frame 900,000/10,000,000 steps (3,600,000 real frames) | Episode 4614 | Epsilon 0.190 | Buffer 900,000 | FPS 380 | Reward(100ep) 1.89
+Checkpoint saved: checkpoints/checkpoint_900000.pth
+Evaluation at 900,000 frames: 1.20
+Frame 910,000/10,000,000 steps (3,640,000 real frames) | Episode 4665 | Epsilon 0.181 | Buffer 910,000 | FPS 379 | Reward(100ep) 1.97
+Frame 920,000/10,000,000 steps (3,680,000 real frames) | Episode 4716 | Epsilon 0.172 | Buffer 920,000 | FPS 378 | Reward(100ep) 1.97
+Frame 930,000/10,000,000 steps (3,720,000 real frames) | Episode 4765 | Epsilon 0.163 | Buffer 930,000 | FPS 377 | Reward(100ep) 2.05
+Frame 940,000/10,000,000 steps (3,760,000 real frames) | Episode 4816 | Epsilon 0.154 | Buffer 940,000 | FPS 376 | Reward(100ep) 2.05
+Frame 950,000/10,000,000 steps (3,800,000 real frames) | Episode 4866 | Epsilon 0.145 | Buffer 950,000 | FPS 375 | Reward(100ep) 2.03
+Evaluation at 950,000 frames: 1.20
+Frame 960,000/10,000,000 steps (3,840,000 real frames) | Episode 4914 | Epsilon 0.136 | Buffer 960,000 | FPS 373 | Reward(100ep) 2.18
+Frame 970,000/10,000,000 steps (3,880,000 real frames) | Episode 4964 | Epsilon 0.127 | Buffer 970,000 | FPS 372 | Reward(100ep) 2.18
+Frame 980,000/10,000,000 steps (3,920,000 real frames) | Episode 5013 | Epsilon 0.118 | Buffer 980,000 | FPS 371 | Reward(100ep) 2.12
+Frame 990,000/10,000,000 steps (3,960,000 real frames) | Episode 5062 | Epsilon 0.109 | Buffer 990,000 | FPS 371 | Reward(100ep) 2.17
+Frame 1,000,000/10,000,000 steps (4,000,000 real frames) | Episode 5113 | Epsilon 0.100 | Buffer 1,000,000 | FPS 370 | Reward(100ep) 2.05
+Checkpoint saved: checkpoints/checkpoint_1000000.pth
+Evaluation at 1,000,000 frames: 1.90
+Frame 1,010,000/10,000,000 steps (4,040,000 real frames) | Episode 5163 | Epsilon 0.100 | Buffer 1,000,000 | FPS 369 | Reward(100ep) 1.97
+Frame 1,020,000/10,000,000 steps (4,080,000 real frames) | Episode 5214 | Epsilon 0.100 | Buffer 1,000,000 | FPS 367 | Reward(100ep) 1.97
+Frame 1,030,000/10,000,000 steps (4,120,000 real frames) | Episode 5264 | Epsilon 0.100 | Buffer 1,000,000 | FPS 365 | Reward(100ep) 2.02
+Frame 1,040,000/10,000,000 steps (4,160,000 real frames) | Episode 5311 | Epsilon 0.100 | Buffer 1,000,000 | FPS 364 | Reward(100ep) 2.26
+Frame 1,050,000/10,000,000 steps (4,200,000 real frames) | Episode 5359 | Epsilon 0.100 | Buffer 1,000,000 | FPS 363 | Reward(100ep) 2.25
+Evaluation at 1,050,000 frames: 2.40
+Frame 1,060,000/10,000,000 steps (4,240,000 real frames) | Episode 5405 | Epsilon 0.100 | Buffer 1,000,000 | FPS 363 | Reward(100ep) 2.30
+Frame 1,070,000/10,000,000 steps (4,280,000 real frames) | Episode 5454 | Epsilon 0.100 | Buffer 1,000,000 | FPS 362 | Reward(100ep) 2.31
+Frame 1,080,000/10,000,000 steps (4,320,000 real frames) | Episode 5501 | Epsilon 0.100 | Buffer 1,000,000 | FPS 361 | Reward(100ep) 2.23
+Frame 1,090,000/10,000,000 steps (4,360,000 real frames) | Episode 5553 | Epsilon 0.100 | Buffer 1,000,000 | FPS 360 | Reward(100ep) 2.12
+Frame 1,100,000/10,000,000 steps (4,400,000 real frames) | Episode 5601 | Epsilon 0.100 | Buffer 1,000,000 | FPS 359 | Reward(100ep) 2.08
+Checkpoint saved: checkpoints/checkpoint_1100000.pth
+Evaluation at 1,100,000 frames: 2.40
+Frame 1,110,000/10,000,000 steps (4,440,000 real frames) | Episode 5652 | Epsilon 0.100 | Buffer 1,000,000 | FPS 359 | Reward(100ep) 2.11
+Frame 1,120,000/10,000,000 steps (4,480,000 real frames) | Episode 5702 | Epsilon 0.100 | Buffer 1,000,000 | FPS 358 | Reward(100ep) 2.07
+Frame 1,130,000/10,000,000 steps (4,520,000 real frames) | Episode 5754 | Epsilon 0.100 | Buffer 1,000,000 | FPS 357 | Reward(100ep) 1.98
+Frame 1,140,000/10,000,000 steps (4,560,000 real frames) | Episode 5803 | Epsilon 0.100 | Buffer 1,000,000 | FPS 357 | Reward(100ep) 2.09
+Frame 1,150,000/10,000,000 steps (4,600,000 real frames) | Episode 5851 | Epsilon 0.100 | Buffer 1,000,000 | FPS 356 | Reward(100ep) 2.29
+Evaluation at 1,150,000 frames: 2.40
+Frame 1,160,000/10,000,000 steps (4,640,000 real frames) | Episode 5899 | Epsilon 0.100 | Buffer 1,000,000 | FPS 356 | Reward(100ep) 2.28
+Frame 1,170,000/10,000,000 steps (4,680,000 real frames) | Episode 5943 | Epsilon 0.100 | Buffer 1,000,000 | FPS 356 | Reward(100ep) 2.43
+Frame 1,180,000/10,000,000 steps (4,720,000 real frames) | Episode 5989 | Epsilon 0.100 | Buffer 1,000,000 | FPS 355 | Reward(100ep) 2.51
+Frame 1,190,000/10,000,000 steps (4,760,000 real frames) | Episode 6035 | Epsilon 0.100 | Buffer 1,000,000 | FPS 354 | Reward(100ep) 2.51
+Frame 1,200,000/10,000,000 steps (4,800,000 real frames) | Episode 6077 | Epsilon 0.100 | Buffer 1,000,000 | FPS 354 | Reward(100ep) 2.61
+Checkpoint saved: checkpoints/checkpoint_1200000.pth
+Evaluation at 1,200,000 frames: 3.40
+Frame 1,210,000/10,000,000 steps (4,840,000 real frames) | Episode 6121 | Epsilon 0.100 | Buffer 1,000,000 | FPS 353 | Reward(100ep) 2.74
+Frame 1,220,000/10,000,000 steps (4,880,000 real frames) | Episode 6164 | Epsilon 0.100 | Buffer 1,000,000 | FPS 353 | Reward(100ep) 2.69
+Frame 1,230,000/10,000,000 steps (4,920,000 real frames) | Episode 6204 | Epsilon 0.100 | Buffer 1,000,000 | FPS 353 | Reward(100ep) 2.85
+Frame 1,240,000/10,000,000 steps (4,960,000 real frames) | Episode 6243 | Epsilon 0.100 | Buffer 1,000,000 | FPS 352 | Reward(100ep) 3.13
+Frame 1,250,000/10,000,000 steps (5,000,000 real frames) | Episode 6284 | Epsilon 0.100 | Buffer 1,000,000 | FPS 352 | Reward(100ep) 3.12
+Evaluation at 1,250,000 frames: 3.00
+Frame 1,260,000/10,000,000 steps (5,040,000 real frames) | Episode 6329 | Epsilon 0.100 | Buffer 1,000,000 | FPS 352 | Reward(100ep) 2.92
+Frame 1,270,000/10,000,000 steps (5,080,000 real frames) | Episode 6368 | Epsilon 0.100 | Buffer 1,000,000 | FPS 352 | Reward(100ep) 2.90
+Frame 1,280,000/10,000,000 steps (5,120,000 real frames) | Episode 6405 | Epsilon 0.100 | Buffer 1,000,000 | FPS 351 | Reward(100ep) 3.35
+Frame 1,290,000/10,000,000 steps (5,160,000 real frames) | Episode 6445 | Epsilon 0.100 | Buffer 1,000,000 | FPS 351 | Reward(100ep) 3.53
+Frame 1,300,000/10,000,000 steps (5,200,000 real frames) | Episode 6482 | Epsilon 0.100 | Buffer 1,000,000 | FPS 350 | Reward(100ep) 3.61
+Checkpoint saved: checkpoints/checkpoint_1300000.pth
+Evaluation at 1,300,000 frames: 3.50
+Frame 1,310,000/10,000,000 steps (5,240,000 real frames) | Episode 6521 | Epsilon 0.100 | Buffer 1,000,000 | FPS 350 | Reward(100ep) 3.75
+Frame 1,320,000/10,000,000 steps (5,280,000 real frames) | Episode 6557 | Epsilon 0.100 | Buffer 1,000,000 | FPS 349 | Reward(100ep) 3.92
+Frame 1,330,000/10,000,000 steps (5,320,000 real frames) | Episode 6592 | Epsilon 0.100 | Buffer 1,000,000 | FPS 348 | Reward(100ep) 3.92
+Frame 1,340,000/10,000,000 steps (5,360,000 real frames) | Episode 6627 | Epsilon 0.100 | Buffer 1,000,000 | FPS 347 | Reward(100ep) 4.13
+Frame 1,350,000/10,000,000 steps (5,400,000 real frames) | Episode 6656 | Epsilon 0.100 | Buffer 1,000,000 | FPS 347 | Reward(100ep) 4.77
+Evaluation at 1,350,000 frames: 4.20
+Frame 1,360,000/10,000,000 steps (5,440,000 real frames) | Episode 6686 | Epsilon 0.100 | Buffer 1,000,000 | FPS 347 | Reward(100ep) 5.07
+Frame 1,370,000/10,000,000 steps (5,480,000 real frames) | Episode 6716 | Epsilon 0.100 | Buffer 1,000,000 | FPS 346 | Reward(100ep) 5.17
+Frame 1,380,000/10,000,000 steps (5,520,000 real frames) | Episode 6749 | Epsilon 0.100 | Buffer 1,000,000 | FPS 346 | Reward(100ep) 4.76
+Frame 1,390,000/10,000,000 steps (5,560,000 real frames) | Episode 6779 | Epsilon 0.100 | Buffer 1,000,000 | FPS 346 | Reward(100ep) 4.65
+Frame 1,400,000/10,000,000 steps (5,600,000 real frames) | Episode 6808 | Epsilon 0.100 | Buffer 1,000,000 | FPS 346 | Reward(100ep) 4.46
+Checkpoint saved: checkpoints/checkpoint_1400000.pth
+Evaluation at 1,400,000 frames: 5.30
+Frame 1,410,000/10,000,000 steps (5,640,000 real frames) | Episode 6840 | Epsilon 0.100 | Buffer 1,000,000 | FPS 345 | Reward(100ep) 4.56
+Frame 1,420,000/10,000,000 steps (5,680,000 real frames) | Episode 6870 | Epsilon 0.100 | Buffer 1,000,000 | FPS 345 | Reward(100ep) 4.57
+Frame 1,430,000/10,000,000 steps (5,720,000 real frames) | Episode 6900 | Epsilon 0.100 | Buffer 1,000,000 | FPS 345 | Reward(100ep) 4.83
+Frame 1,440,000/10,000,000 steps (5,760,000 real frames) | Episode 6931 | Epsilon 0.100 | Buffer 1,000,000 | FPS 344 | Reward(100ep) 4.75
+Frame 1,450,000/10,000,000 steps (5,800,000 real frames) | Episode 6960 | Epsilon 0.100 | Buffer 1,000,000 | FPS 343 | Reward(100ep) 4.88
+Evaluation at 1,450,000 frames: 4.90
+Frame 1,460,000/10,000,000 steps (5,840,000 real frames) | Episode 6990 | Epsilon 0.100 | Buffer 1,000,000 | FPS 343 | Reward(100ep) 5.12
+Frame 1,470,000/10,000,000 steps (5,880,000 real frames) | Episode 7017 | Epsilon 0.100 | Buffer 1,000,000 | FPS 343 | Reward(100ep) 5.54
+Frame 1,480,000/10,000,000 steps (5,920,000 real frames) | Episode 7045 | Epsilon 0.100 | Buffer 1,000,000 | FPS 342 | Reward(100ep) 5.72
+Frame 1,490,000/10,000,000 steps (5,960,000 real frames) | Episode 7073 | Epsilon 0.100 | Buffer 1,000,000 | FPS 342 | Reward(100ep) 5.95
+Frame 1,500,000/10,000,000 steps (6,000,000 real frames) | Episode 7102 | Epsilon 0.100 | Buffer 1,000,000 | FPS 342 | Reward(100ep) 5.82
+Checkpoint saved: checkpoints/checkpoint_1500000.pth
+Evaluation at 1,500,000 frames: 4.70
+Frame 1,510,000/10,000,000 steps (6,040,000 real frames) | Episode 7133 | Epsilon 0.100 | Buffer 1,000,000 | FPS 341 | Reward(100ep) 5.53
+Frame 1,520,000/10,000,000 steps (6,080,000 real frames) | Episode 7162 | Epsilon 0.100 | Buffer 1,000,000 | FPS 341 | Reward(100ep) 5.31
+Frame 1,530,000/10,000,000 steps (6,120,000 real frames) | Episode 7189 | Epsilon 0.100 | Buffer 1,000,000 | FPS 340 | Reward(100ep) 5.34
+Frame 1,540,000/10,000,000 steps (6,160,000 real frames) | Episode 7216 | Epsilon 0.100 | Buffer 1,000,000 | FPS 340 | Reward(100ep) 5.40
+Frame 1,550,000/10,000,000 steps (6,200,000 real frames) | Episode 7242 | Epsilon 0.100 | Buffer 1,000,000 | FPS 340 | Reward(100ep) 5.64
+Evaluation at 1,550,000 frames: 8.20
+Frame 1,560,000/10,000,000 steps (6,240,000 real frames) | Episode 7267 | Epsilon 0.100 | Buffer 1,000,000 | FPS 339 | Reward(100ep) 5.86
+Frame 1,570,000/10,000,000 steps (6,280,000 real frames) | Episode 7294 | Epsilon 0.100 | Buffer 1,000,000 | FPS 339 | Reward(100ep) 6.04
+Frame 1,580,000/10,000,000 steps (6,320,000 real frames) | Episode 7319 | Epsilon 0.100 | Buffer 1,000,000 | FPS 339 | Reward(100ep) 6.35
+Frame 1,590,000/10,000,000 steps (6,360,000 real frames) | Episode 7346 | Epsilon 0.100 | Buffer 1,000,000 | FPS 339 | Reward(100ep) 6.33
+Frame 1,600,000/10,000,000 steps (6,400,000 real frames) | Episode 7372 | Epsilon 0.100 | Buffer 1,000,000 | FPS 339 | Reward(100ep) 6.47
+Checkpoint saved: checkpoints/checkpoint_1600000.pth
+Evaluation at 1,600,000 frames: 5.40
+Frame 1,610,000/10,000,000 steps (6,440,000 real frames) | Episode 7401 | Epsilon 0.100 | Buffer 1,000,000 | FPS 339 | Reward(100ep) 6.24
+Frame 1,620,000/10,000,000 steps (6,480,000 real frames) | Episode 7428 | Epsilon 0.100 | Buffer 1,000,000 | FPS 339 | Reward(100ep) 6.64
+Frame 1,630,000/10,000,000 steps (6,520,000 real frames) | Episode 7457 | Epsilon 0.100 | Buffer 1,000,000 | FPS 339 | Reward(100ep) 6.42
+Frame 1,640,000/10,000,000 steps (6,560,000 real frames) | Episode 7483 | Epsilon 0.100 | Buffer 1,000,000 | FPS 339 | Reward(100ep) 6.60
+Frame 1,650,000/10,000,000 steps (6,600,000 real frames) | Episode 7508 | Epsilon 0.100 | Buffer 1,000,000 | FPS 339 | Reward(100ep) 7.02
+Evaluation at 1,650,000 frames: 8.20
+Frame 1,660,000/10,000,000 steps (6,640,000 real frames) | Episode 7532 | Epsilon 0.100 | Buffer 1,000,000 | FPS 338 | Reward(100ep) 7.11
+Frame 1,670,000/10,000,000 steps (6,680,000 real frames) | Episode 7555 | Epsilon 0.100 | Buffer 1,000,000 | FPS 338 | Reward(100ep) 7.48
+Frame 1,680,000/10,000,000 steps (6,720,000 real frames) | Episode 7580 | Epsilon 0.100 | Buffer 1,000,000 | FPS 338 | Reward(100ep) 7.67
+Frame 1,690,000/10,000,000 steps (6,760,000 real frames) | Episode 7604 | Epsilon 0.100 | Buffer 1,000,000 | FPS 338 | Reward(100ep) 7.69
+Frame 1,700,000/10,000,000 steps (6,800,000 real frames) | Episode 7628 | Epsilon 0.100 | Buffer 1,000,000 | FPS 338 | Reward(100ep) 7.95
+Checkpoint saved: checkpoints/checkpoint_1700000.pth
+Evaluation at 1,700,000 frames: 10.00
+Frame 1,710,000/10,000,000 steps (6,840,000 real frames) | Episode 7650 | Epsilon 0.100 | Buffer 1,000,000 | FPS 338 | Reward(100ep) 8.33
+Frame 1,720,000/10,000,000 steps (6,880,000 real frames) | Episode 7675 | Epsilon 0.100 | Buffer 1,000,000 | FPS 338 | Reward(100ep) 8.27
+Frame 1,730,000/10,000,000 steps (6,920,000 real frames) | Episode 7699 | Epsilon 0.100 | Buffer 1,000,000 | FPS 338 | Reward(100ep) 8.17
+Frame 1,740,000/10,000,000 steps (6,960,000 real frames) | Episode 7724 | Epsilon 0.100 | Buffer 1,000,000 | FPS 338 | Reward(100ep) 8.05
+Frame 1,750,000/10,000,000 steps (7,000,000 real frames) | Episode 7748 | Epsilon 0.100 | Buffer 1,000,000 | FPS 338 | Reward(100ep) 7.91
+Evaluation at 1,750,000 frames: 5.50
+Frame 1,760,000/10,000,000 steps (7,040,000 real frames) | Episode 7772 | Epsilon 0.100 | Buffer 1,000,000 | FPS 338 | Reward(100ep) 8.26
+Frame 1,770,000/10,000,000 steps (7,080,000 real frames) | Episode 7794 | Epsilon 0.100 | Buffer 1,000,000 | FPS 337 | Reward(100ep) 8.47
+Frame 1,780,000/10,000,000 steps (7,120,000 real frames) | Episode 7816 | Epsilon 0.100 | Buffer 1,000,000 | FPS 337 | Reward(100ep) 8.63
+Frame 1,790,000/10,000,000 steps (7,160,000 real frames) | Episode 7840 | Epsilon 0.100 | Buffer 1,000,000 | FPS 337 | Reward(100ep) 8.74
+Frame 1,800,000/10,000,000 steps (7,200,000 real frames) | Episode 7864 | Epsilon 0.100 | Buffer 1,000,000 | FPS 337 | Reward(100ep) 8.66
+Checkpoint saved: checkpoints/checkpoint_1800000.pth
+Evaluation at 1,800,000 frames: 11.40
+Frame 1,810,000/10,000,000 steps (7,240,000 real frames) | Episode 7889 | Epsilon 0.100 | Buffer 1,000,000 | FPS 337 | Reward(100ep) 8.44
+Frame 1,820,000/10,000,000 steps (7,280,000 real frames) | Episode 7917 | Epsilon 0.100 | Buffer 1,000,000 | FPS 337 | Reward(100ep) 7.84
+Frame 1,830,000/10,000,000 steps (7,320,000 real frames) | Episode 7945 | Epsilon 0.100 | Buffer 1,000,000 | FPS 336 | Reward(100ep) 7.29
+Frame 1,840,000/10,000,000 steps (7,360,000 real frames) | Episode 7972 | Epsilon 0.100 | Buffer 1,000,000 | FPS 336 | Reward(100ep) 7.03
+Frame 1,850,000/10,000,000 steps (7,400,000 real frames) | Episode 8000 | Epsilon 0.100 | Buffer 1,000,000 | FPS 336 | Reward(100ep) 6.40
+Evaluation at 1,850,000 frames: 6.30
+Frame 1,860,000/10,000,000 steps (7,440,000 real frames) | Episode 8028 | Epsilon 0.100 | Buffer 1,000,000 | FPS 336 | Reward(100ep) 6.51
+Frame 1,870,000/10,000,000 steps (7,480,000 real frames) | Episode 8057 | Epsilon 0.100 | Buffer 1,000,000 | FPS 335 | Reward(100ep) 6.61
+Frame 1,880,000/10,000,000 steps (7,520,000 real frames) | Episode 8085 | Epsilon 0.100 | Buffer 1,000,000 | FPS 335 | Reward(100ep) 6.65
+Frame 1,890,000/10,000,000 steps (7,560,000 real frames) | Episode 8114 | Epsilon 0.100 | Buffer 1,000,000 | FPS 335 | Reward(100ep) 6.75
+Frame 1,900,000/10,000,000 steps (7,600,000 real frames) | Episode 8146 | Epsilon 0.100 | Buffer 1,000,000 | FPS 334 | Reward(100ep) 6.24
+Checkpoint saved: checkpoints/checkpoint_1900000.pth
+Evaluation at 1,900,000 frames: 6.10
+Frame 1,910,000/10,000,000 steps (7,640,000 real frames) | Episode 8178 | Epsilon 0.100 | Buffer 1,000,000 | FPS 334 | Reward(100ep) 5.65
+Frame 1,920,000/10,000,000 steps (7,680,000 real frames) | Episode 8206 | Epsilon 0.100 | Buffer 1,000,000 | FPS 334 | Reward(100ep) 5.78
+Frame 1,930,000/10,000,000 steps (7,720,000 real frames) | Episode 8233 | Epsilon 0.100 | Buffer 1,000,000 | FPS 334 | Reward(100ep) 6.10
+Frame 1,940,000/10,000,000 steps (7,760,000 real frames) | Episode 8258 | Epsilon 0.100 | Buffer 1,000,000 | FPS 334 | Reward(100ep) 6.71
+Frame 1,950,000/10,000,000 steps (7,800,000 real frames) | Episode 8285 | Epsilon 0.100 | Buffer 1,000,000 | FPS 334 | Reward(100ep) 7.05
+Evaluation at 1,950,000 frames: 9.50
+Frame 1,960,000/10,000,000 steps (7,840,000 real frames) | Episode 8309 | Epsilon 0.100 | Buffer 1,000,000 | FPS 334 | Reward(100ep) 7.55
+Frame 1,970,000/10,000,000 steps (7,880,000 real frames) | Episode 8332 | Epsilon 0.100 | Buffer 1,000,000 | FPS 333 | Reward(100ep) 7.92
+Frame 1,980,000/10,000,000 steps (7,920,000 real frames) | Episode 8355 | Epsilon 0.100 | Buffer 1,000,000 | FPS 333 | Reward(100ep) 8.35
+Frame 1,990,000/10,000,000 steps (7,960,000 real frames) | Episode 8377 | Epsilon 0.100 | Buffer 1,000,000 | FPS 333 | Reward(100ep) 8.85
+Frame 2,000,000/10,000,000 steps (8,000,000 real frames) | Episode 8399 | Epsilon 0.100 | Buffer 1,000,000 | FPS 333 | Reward(100ep) 8.82
+Checkpoint saved: checkpoints/checkpoint_2000000.pth
+Evaluation at 2,000,000 frames: 9.80
+Frame 2,010,000/10,000,000 steps (8,040,000 real frames) | Episode 8424 | Epsilon 0.100 | Buffer 1,000,000 | FPS 333 | Reward(100ep) 8.67
+Frame 2,020,000/10,000,000 steps (8,080,000 real frames) | Episode 8445 | Epsilon 0.100 | Buffer 1,000,000 | FPS 333 | Reward(100ep) 8.96
+Frame 2,030,000/10,000,000 steps (8,120,000 real frames) | Episode 8471 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 8.66
+Frame 2,040,000/10,000,000 steps (8,160,000 real frames) | Episode 8495 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 8.52
+Frame 2,050,000/10,000,000 steps (8,200,000 real frames) | Episode 8518 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 8.83
+Evaluation at 2,050,000 frames: 10.00
+Frame 2,060,000/10,000,000 steps (8,240,000 real frames) | Episode 8542 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 8.62
+Frame 2,070,000/10,000,000 steps (8,280,000 real frames) | Episode 8566 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 8.83
+Frame 2,080,000/10,000,000 steps (8,320,000 real frames) | Episode 8591 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 8.86
+Frame 2,090,000/10,000,000 steps (8,360,000 real frames) | Episode 8614 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 8.86
+Frame 2,100,000/10,000,000 steps (8,400,000 real frames) | Episode 8634 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 9.17
+Checkpoint saved: checkpoints/checkpoint_2100000.pth
+Evaluation at 2,100,000 frames: 10.10
+Frame 2,110,000/10,000,000 steps (8,440,000 real frames) | Episode 8659 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 8.97
+Frame 2,120,000/10,000,000 steps (8,480,000 real frames) | Episode 8681 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 9.32
+Frame 2,130,000/10,000,000 steps (8,520,000 real frames) | Episode 8705 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 9.33
+Frame 2,140,000/10,000,000 steps (8,560,000 real frames) | Episode 8727 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 9.28
+Frame 2,150,000/10,000,000 steps (8,600,000 real frames) | Episode 8750 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 9.46
+Evaluation at 2,150,000 frames: 8.50
+Frame 2,160,000/10,000,000 steps (8,640,000 real frames) | Episode 8773 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 9.04
+Frame 2,170,000/10,000,000 steps (8,680,000 real frames) | Episode 8795 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 9.20
+Frame 2,180,000/10,000,000 steps (8,720,000 real frames) | Episode 8816 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 9.50
+Frame 2,190,000/10,000,000 steps (8,760,000 real frames) | Episode 8840 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 9.73
+Frame 2,200,000/10,000,000 steps (8,800,000 real frames) | Episode 8866 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 9.24
+Checkpoint saved: checkpoints/checkpoint_2200000.pth
+Evaluation at 2,200,000 frames: 9.60
+Frame 2,210,000/10,000,000 steps (8,840,000 real frames) | Episode 8893 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 8.62
+Frame 2,220,000/10,000,000 steps (8,880,000 real frames) | Episode 8916 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 8.43
+Frame 2,230,000/10,000,000 steps (8,920,000 real frames) | Episode 8940 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 8.04
+Frame 2,240,000/10,000,000 steps (8,960,000 real frames) | Episode 8963 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 8.36
+Frame 2,250,000/10,000,000 steps (9,000,000 real frames) | Episode 8985 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 9.32
+Evaluation at 2,250,000 frames: 9.70
+Frame 2,260,000/10,000,000 steps (9,040,000 real frames) | Episode 9011 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 8.81
+Frame 2,270,000/10,000,000 steps (9,080,000 real frames) | Episode 9037 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 8.78
+Frame 2,280,000/10,000,000 steps (9,120,000 real frames) | Episode 9062 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 8.66
+Frame 2,290,000/10,000,000 steps (9,160,000 real frames) | Episode 9083 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 8.47
+Frame 2,300,000/10,000,000 steps (9,200,000 real frames) | Episode 9107 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 8.65
+Checkpoint saved: checkpoints/checkpoint_2300000.pth
+Evaluation at 2,300,000 frames: 11.60
+Frame 2,310,000/10,000,000 steps (9,240,000 real frames) | Episode 9132 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 8.59
+Frame 2,320,000/10,000,000 steps (9,280,000 real frames) | Episode 9154 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 8.98
+Frame 2,330,000/10,000,000 steps (9,320,000 real frames) | Episode 9176 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 9.31
+Frame 2,340,000/10,000,000 steps (9,360,000 real frames) | Episode 9199 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 9.23
+Frame 2,350,000/10,000,000 steps (9,400,000 real frames) | Episode 9223 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 9.52
+Evaluation at 2,350,000 frames: 10.50
+Frame 2,360,000/10,000,000 steps (9,440,000 real frames) | Episode 9248 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 9.36
+Frame 2,370,000/10,000,000 steps (9,480,000 real frames) | Episode 9271 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 9.35
+Frame 2,380,000/10,000,000 steps (9,520,000 real frames) | Episode 9297 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 8.92
+Frame 2,390,000/10,000,000 steps (9,560,000 real frames) | Episode 9324 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 8.59
+Frame 2,400,000/10,000,000 steps (9,600,000 real frames) | Episode 9348 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 8.89
+Checkpoint saved: checkpoints/checkpoint_2400000.pth
+Evaluation at 2,400,000 frames: 10.00
+Frame 2,410,000/10,000,000 steps (9,640,000 real frames) | Episode 9376 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 8.16
+Frame 2,420,000/10,000,000 steps (9,680,000 real frames) | Episode 9405 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 8.10
+Frame 2,430,000/10,000,000 steps (9,720,000 real frames) | Episode 9433 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 7.67
+Frame 2,440,000/10,000,000 steps (9,760,000 real frames) | Episode 9459 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 7.43
+Frame 2,450,000/10,000,000 steps (9,800,000 real frames) | Episode 9482 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 7.58
+Evaluation at 2,450,000 frames: 11.10
+Frame 2,460,000/10,000,000 steps (9,840,000 real frames) | Episode 9504 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 8.61
+Frame 2,470,000/10,000,000 steps (9,880,000 real frames) | Episode 9530 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 8.92
+Frame 2,480,000/10,000,000 steps (9,920,000 real frames) | Episode 9553 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 9.58
+Frame 2,490,000/10,000,000 steps (9,960,000 real frames) | Episode 9575 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 9.53
+Frame 2,500,000/10,000,000 steps (10,000,000 real frames) | Episode 9597 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 9.45
+Checkpoint saved: checkpoints/checkpoint_2500000.pth
+Evaluation at 2,500,000 frames: 8.20
+Frame 2,510,000/10,000,000 steps (10,040,000 real frames) | Episode 9621 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 9.25
+Frame 2,520,000/10,000,000 steps (10,080,000 real frames) | Episode 9643 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 9.64
+Frame 2,530,000/10,000,000 steps (10,120,000 real frames) | Episode 9665 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 9.43
+Frame 2,540,000/10,000,000 steps (10,160,000 real frames) | Episode 9685 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 10.22
+Frame 2,550,000/10,000,000 steps (10,200,000 real frames) | Episode 9708 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 10.36
+Evaluation at 2,550,000 frames: 12.30
+Frame 2,560,000/10,000,000 steps (10,240,000 real frames) | Episode 9730 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 10.58
+Frame 2,570,000/10,000,000 steps (10,280,000 real frames) | Episode 9752 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 10.35
+Frame 2,580,000/10,000,000 steps (10,320,000 real frames) | Episode 9774 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 10.64
+Frame 2,590,000/10,000,000 steps (10,360,000 real frames) | Episode 9795 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 10.45
+Frame 2,600,000/10,000,000 steps (10,400,000 real frames) | Episode 9817 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 10.84
+Checkpoint saved: checkpoints/checkpoint_2600000.pth
+Evaluation at 2,600,000 frames: 10.90
+Frame 2,610,000/10,000,000 steps (10,440,000 real frames) | Episode 9839 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 10.79
+Frame 2,620,000/10,000,000 steps (10,480,000 real frames) | Episode 9861 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 10.51
+Frame 2,630,000/10,000,000 steps (10,520,000 real frames) | Episode 9885 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 10.34
+Frame 2,640,000/10,000,000 steps (10,560,000 real frames) | Episode 9910 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 9.93
+Frame 2,650,000/10,000,000 steps (10,600,000 real frames) | Episode 9934 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 9.87
+Evaluation at 2,650,000 frames: 10.40
+Frame 2,660,000/10,000,000 steps (10,640,000 real frames) | Episode 9958 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 9.49
+Frame 2,670,000/10,000,000 steps (10,680,000 real frames) | Episode 9980 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 9.65
+Frame 2,680,000/10,000,000 steps (10,720,000 real frames) | Episode 10004 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 9.83
+Frame 2,690,000/10,000,000 steps (10,760,000 real frames) | Episode 10026 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 9.88
+Frame 2,700,000/10,000,000 steps (10,800,000 real frames) | Episode 10047 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 10.16
+Checkpoint saved: checkpoints/checkpoint_2700000.pth
+Evaluation at 2,700,000 frames: 11.90
+Frame 2,710,000/10,000,000 steps (10,840,000 real frames) | Episode 10069 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 10.51
+Frame 2,720,000/10,000,000 steps (10,880,000 real frames) | Episode 10092 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 10.48
+Frame 2,730,000/10,000,000 steps (10,920,000 real frames) | Episode 10112 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 10.97
+Frame 2,740,000/10,000,000 steps (10,960,000 real frames) | Episode 10133 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 11.29
+Frame 2,750,000/10,000,000 steps (11,000,000 real frames) | Episode 10156 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 11.22
+Evaluation at 2,750,000 frames: 11.80
+Frame 2,760,000/10,000,000 steps (11,040,000 real frames) | Episode 10179 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 10.93
+Frame 2,770,000/10,000,000 steps (11,080,000 real frames) | Episode 10201 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 11.12
+Frame 2,780,000/10,000,000 steps (11,120,000 real frames) | Episode 10220 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 10.62
+Frame 2,790,000/10,000,000 steps (11,160,000 real frames) | Episode 10243 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 10.77
+Frame 2,800,000/10,000,000 steps (11,200,000 real frames) | Episode 10265 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 10.96
+Checkpoint saved: checkpoints/checkpoint_2800000.pth
+Evaluation at 2,800,000 frames: 10.00
+Frame 2,810,000/10,000,000 steps (11,240,000 real frames) | Episode 10287 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 10.67
+Frame 2,820,000/10,000,000 steps (11,280,000 real frames) | Episode 10308 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 10.77
+Frame 2,830,000/10,000,000 steps (11,320,000 real frames) | Episode 10330 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 10.60
+Frame 2,840,000/10,000,000 steps (11,360,000 real frames) | Episode 10350 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 11.09
+Frame 2,850,000/10,000,000 steps (11,400,000 real frames) | Episode 10372 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 11.00
+Evaluation at 2,850,000 frames: 8.50
+Frame 2,860,000/10,000,000 steps (11,440,000 real frames) | Episode 10394 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 10.73
+Frame 2,870,000/10,000,000 steps (11,480,000 real frames) | Episode 10413 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 11.20
+Frame 2,880,000/10,000,000 steps (11,520,000 real frames) | Episode 10433 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 11.36
+Frame 2,890,000/10,000,000 steps (11,560,000 real frames) | Episode 10453 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 11.22
+Frame 2,900,000/10,000,000 steps (11,600,000 real frames) | Episode 10473 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 11.75
+Checkpoint saved: checkpoints/checkpoint_2900000.pth
+Evaluation at 2,900,000 frames: 12.50
+Frame 2,910,000/10,000,000 steps (11,640,000 real frames) | Episode 10497 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 11.51
+Frame 2,920,000/10,000,000 steps (11,680,000 real frames) | Episode 10515 | Epsilon 0.100 | Buffer 1,000,000 | FPS 329 | Reward(100ep) 11.53
+Frame 2,930,000/10,000,000 steps (11,720,000 real frames) | Episode 10536 | Epsilon 0.100 | Buffer 1,000,000 | FPS 329 | Reward(100ep) 11.29
+Frame 2,940,000/10,000,000 steps (11,760,000 real frames) | Episode 10557 | Epsilon 0.100 | Buffer 1,000,000 | FPS 329 | Reward(100ep) 11.13
+Frame 2,950,000/10,000,000 steps (11,800,000 real frames) | Episode 10579 | Epsilon 0.100 | Buffer 1,000,000 | FPS 329 | Reward(100ep) 11.11
+Evaluation at 2,950,000 frames: 12.10
+Frame 2,960,000/10,000,000 steps (11,840,000 real frames) | Episode 10598 | Epsilon 0.100 | Buffer 1,000,000 | FPS 329 | Reward(100ep) 11.53
+Frame 2,970,000/10,000,000 steps (11,880,000 real frames) | Episode 10617 | Epsilon 0.100 | Buffer 1,000,000 | FPS 329 | Reward(100ep) 11.61
+Frame 2,980,000/10,000,000 steps (11,920,000 real frames) | Episode 10637 | Epsilon 0.100 | Buffer 1,000,000 | FPS 329 | Reward(100ep) 11.82
+Frame 2,990,000/10,000,000 steps (11,960,000 real frames) | Episode 10658 | Epsilon 0.100 | Buffer 1,000,000 | FPS 329 | Reward(100ep) 11.76
+Frame 3,000,000/10,000,000 steps (12,000,000 real frames) | Episode 10679 | Epsilon 0.100 | Buffer 1,000,000 | FPS 329 | Reward(100ep) 11.73
+Checkpoint saved: checkpoints/checkpoint_3000000.pth
+Evaluation at 3,000,000 frames: 13.70
+Frame 3,010,000/10,000,000 steps (12,040,000 real frames) | Episode 10700 | Epsilon 0.100 | Buffer 1,000,000 | FPS 329 | Reward(100ep) 11.37
+Frame 3,020,000/10,000,000 steps (12,080,000 real frames) | Episode 10719 | Epsilon 0.100 | Buffer 1,000,000 | FPS 329 | Reward(100ep) 11.13
+Frame 3,030,000/10,000,000 steps (12,120,000 real frames) | Episode 10738 | Epsilon 0.100 | Buffer 1,000,000 | FPS 329 | Reward(100ep) 11.31
+Frame 3,040,000/10,000,000 steps (12,160,000 real frames) | Episode 10758 | Epsilon 0.100 | Buffer 1,000,000 | FPS 329 | Reward(100ep) 11.70
+Frame 3,050,000/10,000,000 steps (12,200,000 real frames) | Episode 10777 | Epsilon 0.100 | Buffer 1,000,000 | FPS 329 | Reward(100ep) 11.97
+Evaluation at 3,050,000 frames: 10.80
+Frame 3,060,000/10,000,000 steps (12,240,000 real frames) | Episode 10797 | Epsilon 0.100 | Buffer 1,000,000 | FPS 329 | Reward(100ep) 12.07
+Frame 3,070,000/10,000,000 steps (12,280,000 real frames) | Episode 10817 | Epsilon 0.100 | Buffer 1,000,000 | FPS 329 | Reward(100ep) 12.24
+Frame 3,080,000/10,000,000 steps (12,320,000 real frames) | Episode 10836 | Epsilon 0.100 | Buffer 1,000,000 | FPS 329 | Reward(100ep) 12.42
+Frame 3,090,000/10,000,000 steps (12,360,000 real frames) | Episode 10855 | Epsilon 0.100 | Buffer 1,000,000 | FPS 329 | Reward(100ep) 12.32
+Frame 3,100,000/10,000,000 steps (12,400,000 real frames) | Episode 10874 | Epsilon 0.100 | Buffer 1,000,000 | FPS 329 | Reward(100ep) 12.41
+Checkpoint saved: checkpoints/checkpoint_3100000.pth
+Evaluation at 3,100,000 frames: 12.90
+Frame 3,110,000/10,000,000 steps (12,440,000 real frames) | Episode 10894 | Epsilon 0.100 | Buffer 1,000,000 | FPS 329 | Reward(100ep) 12.52
+Frame 3,120,000/10,000,000 steps (12,480,000 real frames) | Episode 10913 | Epsilon 0.100 | Buffer 1,000,000 | FPS 329 | Reward(100ep) 12.61
+Frame 3,130,000/10,000,000 steps (12,520,000 real frames) | Episode 10934 | Epsilon 0.100 | Buffer 1,000,000 | FPS 329 | Reward(100ep) 11.93
+Frame 3,140,000/10,000,000 steps (12,560,000 real frames) | Episode 10951 | Epsilon 0.100 | Buffer 1,000,000 | FPS 329 | Reward(100ep) 12.13
+Frame 3,150,000/10,000,000 steps (12,600,000 real frames) | Episode 10969 | Epsilon 0.100 | Buffer 1,000,000 | FPS 329 | Reward(100ep) 12.45
+Evaluation at 3,150,000 frames: 13.60
+Frame 3,160,000/10,000,000 steps (12,640,000 real frames) | Episode 10988 | Epsilon 0.100 | Buffer 1,000,000 | FPS 329 | Reward(100ep) 12.72
+Frame 3,170,000/10,000,000 steps (12,680,000 real frames) | Episode 11007 | Epsilon 0.100 | Buffer 1,000,000 | FPS 329 | Reward(100ep) 12.85
+Frame 3,180,000/10,000,000 steps (12,720,000 real frames) | Episode 11027 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 12.99
+Frame 3,190,000/10,000,000 steps (12,760,000 real frames) | Episode 11046 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 13.09
+Frame 3,200,000/10,000,000 steps (12,800,000 real frames) | Episode 11065 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 12.65
+Checkpoint saved: checkpoints/checkpoint_3200000.pth
+Evaluation at 3,200,000 frames: 11.70
+Frame 3,210,000/10,000,000 steps (12,840,000 real frames) | Episode 11081 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 13.50
+Frame 3,220,000/10,000,000 steps (12,880,000 real frames) | Episode 11099 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 13.15
+Frame 3,230,000/10,000,000 steps (12,920,000 real frames) | Episode 11118 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 13.63
+Frame 3,240,000/10,000,000 steps (12,960,000 real frames) | Episode 11135 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 13.68
+Frame 3,250,000/10,000,000 steps (13,000,000 real frames) | Episode 11154 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 13.85
+Evaluation at 3,250,000 frames: 15.20
+Frame 3,260,000/10,000,000 steps (13,040,000 real frames) | Episode 11173 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 13.91
+Frame 3,270,000/10,000,000 steps (13,080,000 real frames) | Episode 11190 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 13.84
+Frame 3,280,000/10,000,000 steps (13,120,000 real frames) | Episode 11208 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 13.81
+Frame 3,290,000/10,000,000 steps (13,160,000 real frames) | Episode 11225 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 14.22
+Frame 3,300,000/10,000,000 steps (13,200,000 real frames) | Episode 11241 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 14.61
+Checkpoint saved: checkpoints/checkpoint_3300000.pth
+Evaluation at 3,300,000 frames: 15.00
+Frame 3,310,000/10,000,000 steps (13,240,000 real frames) | Episode 11260 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 14.72
+Frame 3,320,000/10,000,000 steps (13,280,000 real frames) | Episode 11279 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 14.31
+Frame 3,330,000/10,000,000 steps (13,320,000 real frames) | Episode 11297 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 14.57
+Frame 3,340,000/10,000,000 steps (13,360,000 real frames) | Episode 11315 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 14.37
+Frame 3,350,000/10,000,000 steps (13,400,000 real frames) | Episode 11332 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 14.22
+Evaluation at 3,350,000 frames: 13.40
+Frame 3,360,000/10,000,000 steps (13,440,000 real frames) | Episode 11350 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 13.74
+Frame 3,370,000/10,000,000 steps (13,480,000 real frames) | Episode 11366 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 13.99
+Frame 3,380,000/10,000,000 steps (13,520,000 real frames) | Episode 11384 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 14.29
+Frame 3,390,000/10,000,000 steps (13,560,000 real frames) | Episode 11401 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 14.44
+Frame 3,400,000/10,000,000 steps (13,600,000 real frames) | Episode 11418 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 14.56
+Checkpoint saved: checkpoints/checkpoint_3400000.pth
+Evaluation at 3,400,000 frames: 12.20
+Frame 3,410,000/10,000,000 steps (13,640,000 real frames) | Episode 11436 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 14.56
+Frame 3,420,000/10,000,000 steps (13,680,000 real frames) | Episode 11454 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 14.48
+Frame 3,430,000/10,000,000 steps (13,720,000 real frames) | Episode 11470 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 14.72
+Frame 3,440,000/10,000,000 steps (13,760,000 real frames) | Episode 11490 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 14.47
+Frame 3,450,000/10,000,000 steps (13,800,000 real frames) | Episode 11508 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 14.13
+Evaluation at 3,450,000 frames: 14.70
+Frame 3,460,000/10,000,000 steps (13,840,000 real frames) | Episode 11529 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 13.33
+Frame 3,470,000/10,000,000 steps (13,880,000 real frames) | Episode 11549 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 12.91
+Frame 3,480,000/10,000,000 steps (13,920,000 real frames) | Episode 11570 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 11.76
+Frame 3,490,000/10,000,000 steps (13,960,000 real frames) | Episode 11587 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 12.12
+Frame 3,500,000/10,000,000 steps (14,000,000 real frames) | Episode 11605 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 12.31
+Checkpoint saved: checkpoints/checkpoint_3500000.pth
+Evaluation at 3,500,000 frames: 17.80
+Frame 3,510,000/10,000,000 steps (14,040,000 real frames) | Episode 11623 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 13.26
+Frame 3,520,000/10,000,000 steps (14,080,000 real frames) | Episode 11640 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 13.71
+Frame 3,530,000/10,000,000 steps (14,120,000 real frames) | Episode 11658 | Epsilon 0.100 | Buffer 1,000,000 | FPS 329 | Reward(100ep) 14.21
+Frame 3,540,000/10,000,000 steps (14,160,000 real frames) | Episode 11675 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 14.92
+Frame 3,550,000/10,000,000 steps (14,200,000 real frames) | Episode 11692 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 15.15
+Evaluation at 3,550,000 frames: 17.80
+Frame 3,560,000/10,000,000 steps (14,240,000 real frames) | Episode 11711 | Epsilon 0.100 | Buffer 1,000,000 | FPS 329 | Reward(100ep) 14.95
+Frame 3,570,000/10,000,000 steps (14,280,000 real frames) | Episode 11728 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 15.09
+Frame 3,580,000/10,000,000 steps (14,320,000 real frames) | Episode 11746 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 14.81
+Frame 3,590,000/10,000,000 steps (14,360,000 real frames) | Episode 11762 | Epsilon 0.100 | Buffer 1,000,000 | FPS 329 | Reward(100ep) 14.74
+Frame 3,600,000/10,000,000 steps (14,400,000 real frames) | Episode 11780 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 14.54
+Checkpoint saved: checkpoints/checkpoint_3600000.pth
+Evaluation at 3,600,000 frames: 16.20
+Frame 3,610,000/10,000,000 steps (14,440,000 real frames) | Episode 11798 | Epsilon 0.100 | Buffer 1,000,000 | FPS 329 | Reward(100ep) 14.50
+Frame 3,620,000/10,000,000 steps (14,480,000 real frames) | Episode 11816 | Epsilon 0.100 | Buffer 1,000,000 | FPS 329 | Reward(100ep) 14.41
+Frame 3,630,000/10,000,000 steps (14,520,000 real frames) | Episode 11833 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 14.68
+Frame 3,640,000/10,000,000 steps (14,560,000 real frames) | Episode 11849 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 14.78
+Frame 3,650,000/10,000,000 steps (14,600,000 real frames) | Episode 11867 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 14.73
+Evaluation at 3,650,000 frames: 13.50
+Frame 3,660,000/10,000,000 steps (14,640,000 real frames) | Episode 11883 | Epsilon 0.100 | Buffer 1,000,000 | FPS 329 | Reward(100ep) 15.18
+Frame 3,670,000/10,000,000 steps (14,680,000 real frames) | Episode 11899 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 15.26
+Frame 3,680,000/10,000,000 steps (14,720,000 real frames) | Episode 11916 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 15.49
+Frame 3,690,000/10,000,000 steps (14,760,000 real frames) | Episode 11932 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 15.43
+Frame 3,700,000/10,000,000 steps (14,800,000 real frames) | Episode 11949 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 15.64
+Checkpoint saved: checkpoints/checkpoint_3700000.pth
+Evaluation at 3,700,000 frames: 18.00
+Frame 3,710,000/10,000,000 steps (14,840,000 real frames) | Episode 11967 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 15.36
+Frame 3,720,000/10,000,000 steps (14,880,000 real frames) | Episode 11982 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 15.19
+Frame 3,730,000/10,000,000 steps (14,920,000 real frames) | Episode 11999 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 15.41
+Frame 3,740,000/10,000,000 steps (14,960,000 real frames) | Episode 12015 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 15.52
+Frame 3,750,000/10,000,000 steps (15,000,000 real frames) | Episode 12032 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 15.88
+Evaluation at 3,750,000 frames: 17.30
+Frame 3,760,000/10,000,000 steps (15,040,000 real frames) | Episode 12048 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 16.07
+Frame 3,770,000/10,000,000 steps (15,080,000 real frames) | Episode 12065 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 16.41
+Frame 3,780,000/10,000,000 steps (15,120,000 real frames) | Episode 12084 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 15.83
+Frame 3,790,000/10,000,000 steps (15,160,000 real frames) | Episode 12099 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 16.35
+Frame 3,800,000/10,000,000 steps (15,200,000 real frames) | Episode 12115 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 16.58
+Checkpoint saved: checkpoints/checkpoint_3800000.pth
+Evaluation at 3,800,000 frames: 17.70
+Frame 3,810,000/10,000,000 steps (15,240,000 real frames) | Episode 12134 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 15.78
+Frame 3,820,000/10,000,000 steps (15,280,000 real frames) | Episode 12151 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 15.41
+Frame 3,830,000/10,000,000 steps (15,320,000 real frames) | Episode 12169 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 15.25
+Frame 3,840,000/10,000,000 steps (15,360,000 real frames) | Episode 12185 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 15.75
+Frame 3,850,000/10,000,000 steps (15,400,000 real frames) | Episode 12201 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 15.46
+Evaluation at 3,850,000 frames: 16.00
+Frame 3,860,000/10,000,000 steps (15,440,000 real frames) | Episode 12218 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 15.39
+Frame 3,870,000/10,000,000 steps (15,480,000 real frames) | Episode 12236 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 15.64
+Frame 3,880,000/10,000,000 steps (15,520,000 real frames) | Episode 12253 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 15.36
+Frame 3,890,000/10,000,000 steps (15,560,000 real frames) | Episode 12268 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 16.38
+Frame 3,900,000/10,000,000 steps (15,600,000 real frames) | Episode 12286 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 15.81
+Checkpoint saved: checkpoints/checkpoint_3900000.pth
+Evaluation at 3,900,000 frames: 19.00
+Frame 3,910,000/10,000,000 steps (15,640,000 real frames) | Episode 12302 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 16.44
+Frame 3,920,000/10,000,000 steps (15,680,000 real frames) | Episode 12319 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 16.41
+Frame 3,930,000/10,000,000 steps (15,720,000 real frames) | Episode 12335 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 16.72
+Frame 3,940,000/10,000,000 steps (15,760,000 real frames) | Episode 12351 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 16.97
+Frame 3,950,000/10,000,000 steps (15,800,000 real frames) | Episode 12366 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 16.83
+Evaluation at 3,950,000 frames: 15.90
+Frame 3,960,000/10,000,000 steps (15,840,000 real frames) | Episode 12384 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 16.51
+Frame 3,970,000/10,000,000 steps (15,880,000 real frames) | Episode 12400 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 16.43
+Frame 3,980,000/10,000,000 steps (15,920,000 real frames) | Episode 12416 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 16.92
+Frame 3,990,000/10,000,000 steps (15,960,000 real frames) | Episode 12431 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 17.26
+Frame 4,000,000/10,000,000 steps (16,000,000 real frames) | Episode 12445 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 17.90
+Checkpoint saved: checkpoints/checkpoint_4000000.pth
+Evaluation at 4,000,000 frames: 21.10
+Frame 4,010,000/10,000,000 steps (16,040,000 real frames) | Episode 12461 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 17.53
+Frame 4,020,000/10,000,000 steps (16,080,000 real frames) | Episode 12478 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 17.27
+Frame 4,030,000/10,000,000 steps (16,120,000 real frames) | Episode 12493 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 17.94
+Frame 4,040,000/10,000,000 steps (16,160,000 real frames) | Episode 12508 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 17.81
+Frame 4,050,000/10,000,000 steps (16,200,000 real frames) | Episode 12526 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 17.34
+Evaluation at 4,050,000 frames: 18.90
+Frame 4,060,000/10,000,000 steps (16,240,000 real frames) | Episode 12542 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 17.04
+Frame 4,070,000/10,000,000 steps (16,280,000 real frames) | Episode 12558 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 16.99
+Frame 4,080,000/10,000,000 steps (16,320,000 real frames) | Episode 12574 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 17.69
+Frame 4,090,000/10,000,000 steps (16,360,000 real frames) | Episode 12590 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 17.63
+Frame 4,100,000/10,000,000 steps (16,400,000 real frames) | Episode 12607 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 17.69
+Checkpoint saved: checkpoints/checkpoint_4100000.pth
+Evaluation at 4,100,000 frames: 15.50
+Frame 4,110,000/10,000,000 steps (16,440,000 real frames) | Episode 12625 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 17.11
+Frame 4,120,000/10,000,000 steps (16,480,000 real frames) | Episode 12644 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 16.39
+Frame 4,130,000/10,000,000 steps (16,520,000 real frames) | Episode 12662 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 16.11
+Frame 4,140,000/10,000,000 steps (16,560,000 real frames) | Episode 12677 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 16.66
+Frame 4,150,000/10,000,000 steps (16,600,000 real frames) | Episode 12694 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 16.40
+Evaluation at 4,150,000 frames: 21.30
+Frame 4,160,000/10,000,000 steps (16,640,000 real frames) | Episode 12711 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 16.13
+Frame 4,170,000/10,000,000 steps (16,680,000 real frames) | Episode 12727 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 16.87
+Frame 4,180,000/10,000,000 steps (16,720,000 real frames) | Episode 12741 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 17.63
+Frame 4,190,000/10,000,000 steps (16,760,000 real frames) | Episode 12757 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 18.33
+Frame 4,200,000/10,000,000 steps (16,800,000 real frames) | Episode 12773 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 17.90
+Checkpoint saved: checkpoints/checkpoint_4200000.pth
+Evaluation at 4,200,000 frames: 21.30
+Frame 4,210,000/10,000,000 steps (16,840,000 real frames) | Episode 12790 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 17.68
+Frame 4,220,000/10,000,000 steps (16,880,000 real frames) | Episode 12806 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 18.75
+Frame 4,230,000/10,000,000 steps (16,920,000 real frames) | Episode 12821 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 18.37
+Frame 4,240,000/10,000,000 steps (16,960,000 real frames) | Episode 12836 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 18.46
+Frame 4,250,000/10,000,000 steps (17,000,000 real frames) | Episode 12852 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 18.68
+Evaluation at 4,250,000 frames: 25.60
+Frame 4,260,000/10,000,000 steps (17,040,000 real frames) | Episode 12867 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 18.70
+Frame 4,270,000/10,000,000 steps (17,080,000 real frames) | Episode 12882 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 19.26
+Frame 4,280,000/10,000,000 steps (17,120,000 real frames) | Episode 12896 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 19.52
+Frame 4,290,000/10,000,000 steps (17,160,000 real frames) | Episode 12911 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 19.42
+Frame 4,300,000/10,000,000 steps (17,200,000 real frames) | Episode 12926 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 19.42
+Checkpoint saved: checkpoints/checkpoint_4300000.pth
+Evaluation at 4,300,000 frames: 27.70
+Frame 4,310,000/10,000,000 steps (17,240,000 real frames) | Episode 12942 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 19.59
+Frame 4,320,000/10,000,000 steps (17,280,000 real frames) | Episode 12957 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 19.73
+Frame 4,330,000/10,000,000 steps (17,320,000 real frames) | Episode 12973 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 19.33
+Frame 4,340,000/10,000,000 steps (17,360,000 real frames) | Episode 12988 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 19.57
+Frame 4,350,000/10,000,000 steps (17,400,000 real frames) | Episode 13004 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 19.40
+Evaluation at 4,350,000 frames: 22.40
+Frame 4,360,000/10,000,000 steps (17,440,000 real frames) | Episode 13020 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 19.33
+Frame 4,370,000/10,000,000 steps (17,480,000 real frames) | Episode 13036 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 19.09
+Frame 4,380,000/10,000,000 steps (17,520,000 real frames) | Episode 13050 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 18.76
+Frame 4,390,000/10,000,000 steps (17,560,000 real frames) | Episode 13064 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 19.15
+Frame 4,400,000/10,000,000 steps (17,600,000 real frames) | Episode 13078 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 19.12
+Checkpoint saved: checkpoints/checkpoint_4400000.pth
+Evaluation at 4,400,000 frames: 25.90
+Frame 4,410,000/10,000,000 steps (17,640,000 real frames) | Episode 13094 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 18.87
+Frame 4,420,000/10,000,000 steps (17,680,000 real frames) | Episode 13108 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 19.41
+Frame 4,430,000/10,000,000 steps (17,720,000 real frames) | Episode 13123 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 19.47
+Frame 4,440,000/10,000,000 steps (17,760,000 real frames) | Episode 13137 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 19.83
+Frame 4,450,000/10,000,000 steps (17,800,000 real frames) | Episode 13152 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 20.05
+Evaluation at 4,450,000 frames: 20.90
+Frame 4,460,000/10,000,000 steps (17,840,000 real frames) | Episode 13167 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 19.81
+Frame 4,470,000/10,000,000 steps (17,880,000 real frames) | Episode 13181 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 20.10
+Frame 4,480,000/10,000,000 steps (17,920,000 real frames) | Episode 13194 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 20.46
+Frame 4,490,000/10,000,000 steps (17,960,000 real frames) | Episode 13207 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 20.98
+Frame 4,500,000/10,000,000 steps (18,000,000 real frames) | Episode 13223 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 21.08
+Checkpoint saved: checkpoints/checkpoint_4500000.pth
+Evaluation at 4,500,000 frames: 26.30
+Frame 4,510,000/10,000,000 steps (18,040,000 real frames) | Episode 13239 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 20.91
+Frame 4,520,000/10,000,000 steps (18,080,000 real frames) | Episode 13254 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 21.18
+Frame 4,530,000/10,000,000 steps (18,120,000 real frames) | Episode 13266 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 21.74
+Frame 4,540,000/10,000,000 steps (18,160,000 real frames) | Episode 13281 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 22.05
+Frame 4,550,000/10,000,000 steps (18,200,000 real frames) | Episode 13295 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 22.14
+Evaluation at 4,550,000 frames: 17.60
+Frame 4,560,000/10,000,000 steps (18,240,000 real frames) | Episode 13309 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 21.63
+Frame 4,570,000/10,000,000 steps (18,280,000 real frames) | Episode 13322 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 22.29
+Frame 4,580,000/10,000,000 steps (18,320,000 real frames) | Episode 13337 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 22.53
+Frame 4,590,000/10,000,000 steps (18,360,000 real frames) | Episode 13352 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 22.34
+Frame 4,600,000/10,000,000 steps (18,400,000 real frames) | Episode 13365 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 22.03
+Checkpoint saved: checkpoints/checkpoint_4600000.pth
+Evaluation at 4,600,000 frames: 25.80
+Frame 4,610,000/10,000,000 steps (18,440,000 real frames) | Episode 13380 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 21.38
+Frame 4,620,000/10,000,000 steps (18,480,000 real frames) | Episode 13393 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 21.39
+Frame 4,630,000/10,000,000 steps (18,520,000 real frames) | Episode 13406 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 21.58
+Frame 4,640,000/10,000,000 steps (18,560,000 real frames) | Episode 13420 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 21.84
+Frame 4,650,000/10,000,000 steps (18,600,000 real frames) | Episode 13435 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 21.28
+Evaluation at 4,650,000 frames: 20.60
+Frame 4,660,000/10,000,000 steps (18,640,000 real frames) | Episode 13449 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 21.53
+Frame 4,670,000/10,000,000 steps (18,680,000 real frames) | Episode 13461 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 21.79
+Frame 4,680,000/10,000,000 steps (18,720,000 real frames) | Episode 13473 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 22.66
+Frame 4,690,000/10,000,000 steps (18,760,000 real frames) | Episode 13486 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 23.69
+Frame 4,700,000/10,000,000 steps (18,800,000 real frames) | Episode 13499 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 23.04
+Checkpoint saved: checkpoints/checkpoint_4700000.pth
+Evaluation at 4,700,000 frames: 27.00
+Frame 4,710,000/10,000,000 steps (18,840,000 real frames) | Episode 13514 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 22.58
+Frame 4,720,000/10,000,000 steps (18,880,000 real frames) | Episode 13527 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 23.23
+Frame 4,730,000/10,000,000 steps (18,920,000 real frames) | Episode 13541 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 23.28
+Frame 4,740,000/10,000,000 steps (18,960,000 real frames) | Episode 13555 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 23.00
+Frame 4,750,000/10,000,000 steps (19,000,000 real frames) | Episode 13568 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 22.83
+Evaluation at 4,750,000 frames: 29.10
+Frame 4,760,000/10,000,000 steps (19,040,000 real frames) | Episode 13582 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 21.95
+Frame 4,770,000/10,000,000 steps (19,080,000 real frames) | Episode 13595 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 22.41
+Frame 4,780,000/10,000,000 steps (19,120,000 real frames) | Episode 13608 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 22.63
+Frame 4,790,000/10,000,000 steps (19,160,000 real frames) | Episode 13621 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 23.15
+Frame 4,800,000/10,000,000 steps (19,200,000 real frames) | Episode 13634 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 23.36
+Checkpoint saved: checkpoints/checkpoint_4800000.pth
+Evaluation at 4,800,000 frames: 32.50
+Frame 4,810,000/10,000,000 steps (19,240,000 real frames) | Episode 13647 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 23.80
+Frame 4,820,000/10,000,000 steps (19,280,000 real frames) | Episode 13659 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 24.67
+Frame 4,830,000/10,000,000 steps (19,320,000 real frames) | Episode 13673 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 25.02
+Frame 4,840,000/10,000,000 steps (19,360,000 real frames) | Episode 13688 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 24.27
+Frame 4,850,000/10,000,000 steps (19,400,000 real frames) | Episode 13702 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 23.59
+Evaluation at 4,850,000 frames: 19.90
+Frame 4,860,000/10,000,000 steps (19,440,000 real frames) | Episode 13715 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 23.78
+Frame 4,870,000/10,000,000 steps (19,480,000 real frames) | Episode 13729 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 23.51
+Frame 4,880,000/10,000,000 steps (19,520,000 real frames) | Episode 13742 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 23.59
+Frame 4,890,000/10,000,000 steps (19,560,000 real frames) | Episode 13756 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 22.14
+Frame 4,900,000/10,000,000 steps (19,600,000 real frames) | Episode 13769 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 22.07
+Checkpoint saved: checkpoints/checkpoint_4900000.pth
+Evaluation at 4,900,000 frames: 27.40
+Frame 4,910,000/10,000,000 steps (19,640,000 real frames) | Episode 13784 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 21.93
+Frame 4,920,000/10,000,000 steps (19,680,000 real frames) | Episode 13796 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 22.28
+Frame 4,930,000/10,000,000 steps (19,720,000 real frames) | Episode 13808 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 22.77
+Frame 4,940,000/10,000,000 steps (19,760,000 real frames) | Episode 13823 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 22.27
+Frame 4,950,000/10,000,000 steps (19,800,000 real frames) | Episode 13837 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 22.53
+Evaluation at 4,950,000 frames: 23.40
+Frame 4,960,000/10,000,000 steps (19,840,000 real frames) | Episode 13850 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 22.70
+Frame 4,970,000/10,000,000 steps (19,880,000 real frames) | Episode 13863 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 23.02
+Frame 4,980,000/10,000,000 steps (19,920,000 real frames) | Episode 13877 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 23.81
+Frame 4,990,000/10,000,000 steps (19,960,000 real frames) | Episode 13891 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 24.07
+Frame 5,000,000/10,000,000 steps (20,000,000 real frames) | Episode 13902 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 24.61
+Checkpoint saved: checkpoints/checkpoint_5000000.pth
+Evaluation at 5,000,000 frames: 30.00
+Frame 5,010,000/10,000,000 steps (20,040,000 real frames) | Episode 13915 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 24.82
+Frame 5,020,000/10,000,000 steps (20,080,000 real frames) | Episode 13928 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 25.70
+Frame 5,030,000/10,000,000 steps (20,120,000 real frames) | Episode 13939 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 26.81
+Frame 5,040,000/10,000,000 steps (20,160,000 real frames) | Episode 13950 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 26.97
+Frame 5,050,000/10,000,000 steps (20,200,000 real frames) | Episode 13964 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 27.04
+Evaluation at 5,050,000 frames: 28.20
+Frame 5,060,000/10,000,000 steps (20,240,000 real frames) | Episode 13977 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 27.71
+Frame 5,070,000/10,000,000 steps (20,280,000 real frames) | Episode 13989 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 27.79
+Frame 5,080,000/10,000,000 steps (20,320,000 real frames) | Episode 14002 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 26.85
+Frame 5,090,000/10,000,000 steps (20,360,000 real frames) | Episode 14016 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 26.90
+Frame 5,100,000/10,000,000 steps (20,400,000 real frames) | Episode 14030 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 25.81
+Checkpoint saved: checkpoints/checkpoint_5100000.pth
+Evaluation at 5,100,000 frames: 26.00
+Frame 5,110,000/10,000,000 steps (20,440,000 real frames) | Episode 14043 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 24.68
+Frame 5,120,000/10,000,000 steps (20,480,000 real frames) | Episode 14055 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 25.16
+Frame 5,130,000/10,000,000 steps (20,520,000 real frames) | Episode 14070 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 24.33
+Frame 5,140,000/10,000,000 steps (20,560,000 real frames) | Episode 14081 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 25.01
+Frame 5,150,000/10,000,000 steps (20,600,000 real frames) | Episode 14093 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 25.28
+Evaluation at 5,150,000 frames: 25.70
+Frame 5,160,000/10,000,000 steps (20,640,000 real frames) | Episode 14105 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 25.72
+Frame 5,170,000/10,000,000 steps (20,680,000 real frames) | Episode 14119 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 26.06
+Frame 5,180,000/10,000,000 steps (20,720,000 real frames) | Episode 14131 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 27.12
+Frame 5,190,000/10,000,000 steps (20,760,000 real frames) | Episode 14143 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 27.21
+Frame 5,200,000/10,000,000 steps (20,800,000 real frames) | Episode 14155 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 27.39
+Checkpoint saved: checkpoints/checkpoint_5200000.pth
+Evaluation at 5,200,000 frames: 21.30
+Frame 5,210,000/10,000,000 steps (20,840,000 real frames) | Episode 14168 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 27.73
+Frame 5,220,000/10,000,000 steps (20,880,000 real frames) | Episode 14182 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 26.72
+Frame 5,230,000/10,000,000 steps (20,920,000 real frames) | Episode 14196 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 25.77
+Frame 5,240,000/10,000,000 steps (20,960,000 real frames) | Episode 14208 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 26.28
+Frame 5,250,000/10,000,000 steps (21,000,000 real frames) | Episode 14220 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 26.73
+Evaluation at 5,250,000 frames: 34.80
+Frame 5,260,000/10,000,000 steps (21,040,000 real frames) | Episode 14233 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 26.21
+Frame 5,270,000/10,000,000 steps (21,080,000 real frames) | Episode 14246 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 25.78
+Frame 5,280,000/10,000,000 steps (21,120,000 real frames) | Episode 14257 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 26.30
+Frame 5,290,000/10,000,000 steps (21,160,000 real frames) | Episode 14269 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 26.57
+Frame 5,300,000/10,000,000 steps (21,200,000 real frames) | Episode 14281 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 27.15
+Checkpoint saved: checkpoints/checkpoint_5300000.pth
+Evaluation at 5,300,000 frames: 38.00
+Frame 5,310,000/10,000,000 steps (21,240,000 real frames) | Episode 14293 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 28.23
+Frame 5,320,000/10,000,000 steps (21,280,000 real frames) | Episode 14306 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 27.75
+Frame 5,330,000/10,000,000 steps (21,320,000 real frames) | Episode 14320 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 26.77
+Frame 5,340,000/10,000,000 steps (21,360,000 real frames) | Episode 14332 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 27.42
+Frame 5,350,000/10,000,000 steps (21,400,000 real frames) | Episode 14344 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 27.70
+Evaluation at 5,350,000 frames: 41.20
+Frame 5,360,000/10,000,000 steps (21,440,000 real frames) | Episode 14356 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 27.40
+Frame 5,370,000/10,000,000 steps (21,480,000 real frames) | Episode 14368 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 27.20
+Frame 5,380,000/10,000,000 steps (21,520,000 real frames) | Episode 14380 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 27.29
+Frame 5,390,000/10,000,000 steps (21,560,000 real frames) | Episode 14393 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 27.03
+Frame 5,400,000/10,000,000 steps (21,600,000 real frames) | Episode 14405 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 27.78
+Checkpoint saved: checkpoints/checkpoint_5400000.pth
+Evaluation at 5,400,000 frames: 38.30
+Frame 5,410,000/10,000,000 steps (21,640,000 real frames) | Episode 14417 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 28.84
+Frame 5,420,000/10,000,000 steps (21,680,000 real frames) | Episode 14429 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 29.30
+Frame 5,430,000/10,000,000 steps (21,720,000 real frames) | Episode 14441 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 28.80
+Frame 5,440,000/10,000,000 steps (21,760,000 real frames) | Episode 14454 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 29.31
+Frame 5,450,000/10,000,000 steps (21,800,000 real frames) | Episode 14467 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 29.81
+Evaluation at 5,450,000 frames: 35.80
+Frame 5,460,000/10,000,000 steps (21,840,000 real frames) | Episode 14478 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 29.96
+Frame 5,470,000/10,000,000 steps (21,880,000 real frames) | Episode 14489 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 30.27
+Frame 5,480,000/10,000,000 steps (21,920,000 real frames) | Episode 14500 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 30.68
+Frame 5,490,000/10,000,000 steps (21,960,000 real frames) | Episode 14512 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 30.01
+Frame 5,500,000/10,000,000 steps (22,000,000 real frames) | Episode 14526 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 29.30
+Checkpoint saved: checkpoints/checkpoint_5500000.pth
+Evaluation at 5,500,000 frames: 31.90
+Frame 5,510,000/10,000,000 steps (22,040,000 real frames) | Episode 14539 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 28.57
+Frame 5,520,000/10,000,000 steps (22,080,000 real frames) | Episode 14551 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 29.05
+Frame 5,530,000/10,000,000 steps (22,120,000 real frames) | Episode 14563 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 28.32
+Frame 5,540,000/10,000,000 steps (22,160,000 real frames) | Episode 14574 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 28.97
+Frame 5,550,000/10,000,000 steps (22,200,000 real frames) | Episode 14585 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 28.85
+Evaluation at 5,550,000 frames: 37.60
+Frame 5,560,000/10,000,000 steps (22,240,000 real frames) | Episode 14598 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 27.24
+Frame 5,570,000/10,000,000 steps (22,280,000 real frames) | Episode 14608 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 27.76
+Frame 5,580,000/10,000,000 steps (22,320,000 real frames) | Episode 14620 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 28.42
+Frame 5,590,000/10,000,000 steps (22,360,000 real frames) | Episode 14632 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 29.17
+Frame 5,600,000/10,000,000 steps (22,400,000 real frames) | Episode 14644 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 29.15
+Checkpoint saved: checkpoints/checkpoint_5600000.pth
+Evaluation at 5,600,000 frames: 32.00
+Frame 5,610,000/10,000,000 steps (22,440,000 real frames) | Episode 14656 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 28.96
+Frame 5,620,000/10,000,000 steps (22,480,000 real frames) | Episode 14669 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 28.65
+Frame 5,630,000/10,000,000 steps (22,520,000 real frames) | Episode 14681 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 29.06
+Frame 5,640,000/10,000,000 steps (22,560,000 real frames) | Episode 14693 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 29.37
+Frame 5,650,000/10,000,000 steps (22,600,000 real frames) | Episode 14705 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 29.32
+Evaluation at 5,650,000 frames: 30.60
+Frame 5,660,000/10,000,000 steps (22,640,000 real frames) | Episode 14718 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 28.25
+Frame 5,670,000/10,000,000 steps (22,680,000 real frames) | Episode 14731 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 28.23
+Frame 5,680,000/10,000,000 steps (22,720,000 real frames) | Episode 14744 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 27.87
+Frame 5,690,000/10,000,000 steps (22,760,000 real frames) | Episode 14757 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 27.56
+Frame 5,700,000/10,000,000 steps (22,800,000 real frames) | Episode 14769 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 27.84
+Checkpoint saved: checkpoints/checkpoint_5700000.pth
+Evaluation at 5,700,000 frames: 32.90
+Frame 5,710,000/10,000,000 steps (22,840,000 real frames) | Episode 14782 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 27.57
+Frame 5,720,000/10,000,000 steps (22,880,000 real frames) | Episode 14793 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 27.55
+Frame 5,730,000/10,000,000 steps (22,920,000 real frames) | Episode 14804 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 27.93
+Frame 5,740,000/10,000,000 steps (22,960,000 real frames) | Episode 14815 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 28.87
+Frame 5,750,000/10,000,000 steps (23,000,000 real frames) | Episode 14828 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 28.72
+Evaluation at 5,750,000 frames: 37.80
+Frame 5,760,000/10,000,000 steps (23,040,000 real frames) | Episode 14843 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 27.98
+Frame 5,770,000/10,000,000 steps (23,080,000 real frames) | Episode 14852 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 29.26
+Frame 5,780,000/10,000,000 steps (23,120,000 real frames) | Episode 14863 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 29.95
+Frame 5,790,000/10,000,000 steps (23,160,000 real frames) | Episode 14874 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 30.55
+Frame 5,800,000/10,000,000 steps (23,200,000 real frames) | Episode 14887 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 30.31
+Checkpoint saved: checkpoints/checkpoint_5800000.pth
+Evaluation at 5,800,000 frames: 33.60
+Frame 5,810,000/10,000,000 steps (23,240,000 real frames) | Episode 14901 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 29.25
+Frame 5,820,000/10,000,000 steps (23,280,000 real frames) | Episode 14913 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 28.68
+Frame 5,830,000/10,000,000 steps (23,320,000 real frames) | Episode 14926 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 28.52
+Frame 5,840,000/10,000,000 steps (23,360,000 real frames) | Episode 14936 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 29.42
+Frame 5,850,000/10,000,000 steps (23,400,000 real frames) | Episode 14948 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 29.00
+Evaluation at 5,850,000 frames: 42.10
+Frame 5,860,000/10,000,000 steps (23,440,000 real frames) | Episode 14960 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 28.18
+Frame 5,870,000/10,000,000 steps (23,480,000 real frames) | Episode 14970 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 28.24
+Frame 5,880,000/10,000,000 steps (23,520,000 real frames) | Episode 14980 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 28.40
+Frame 5,890,000/10,000,000 steps (23,560,000 real frames) | Episode 14988 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 30.35
+Frame 5,900,000/10,000,000 steps (23,600,000 real frames) | Episode 15000 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 31.58
+Checkpoint saved: checkpoints/checkpoint_5900000.pth
+Evaluation at 5,900,000 frames: 27.70
+Frame 5,910,000/10,000,000 steps (23,640,000 real frames) | Episode 15014 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 31.23
+Frame 5,920,000/10,000,000 steps (23,680,000 real frames) | Episode 15026 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 30.99
+Frame 5,930,000/10,000,000 steps (23,720,000 real frames) | Episode 15036 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 31.32
+Frame 5,940,000/10,000,000 steps (23,760,000 real frames) | Episode 15048 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 32.16
+Frame 5,950,000/10,000,000 steps (23,800,000 real frames) | Episode 15059 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 32.61
+Evaluation at 5,950,000 frames: 45.00
+Frame 5,960,000/10,000,000 steps (23,840,000 real frames) | Episode 15071 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 32.01
+Frame 5,970,000/10,000,000 steps (23,880,000 real frames) | Episode 15081 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 32.13
+Frame 5,980,000/10,000,000 steps (23,920,000 real frames) | Episode 15092 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 31.30
+Frame 5,990,000/10,000,000 steps (23,960,000 real frames) | Episode 15103 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 31.33
+Frame 6,000,000/10,000,000 steps (24,000,000 real frames) | Episode 15114 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 32.13
+Checkpoint saved: checkpoints/checkpoint_6000000.pth
+Evaluation at 6,000,000 frames: 33.40
+Frame 6,010,000/10,000,000 steps (24,040,000 real frames) | Episode 15126 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 32.47
+Frame 6,020,000/10,000,000 steps (24,080,000 real frames) | Episode 15138 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 31.68
+Frame 6,030,000/10,000,000 steps (24,120,000 real frames) | Episode 15149 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 31.71
+Frame 6,040,000/10,000,000 steps (24,160,000 real frames) | Episode 15161 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 31.43
+Frame 6,050,000/10,000,000 steps (24,200,000 real frames) | Episode 15171 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 31.56
+Evaluation at 6,050,000 frames: 42.00
+Frame 6,060,000/10,000,000 steps (24,240,000 real frames) | Episode 15183 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 31.08
+Frame 6,070,000/10,000,000 steps (24,280,000 real frames) | Episode 15193 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 30.85
+Frame 6,080,000/10,000,000 steps (24,320,000 real frames) | Episode 15204 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 31.28
+Frame 6,090,000/10,000,000 steps (24,360,000 real frames) | Episode 15215 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 31.57
+Frame 6,100,000/10,000,000 steps (24,400,000 real frames) | Episode 15226 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 32.02
+Checkpoint saved: checkpoints/checkpoint_6100000.pth
+Evaluation at 6,100,000 frames: 35.90
+Frame 6,110,000/10,000,000 steps (24,440,000 real frames) | Episode 15238 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 32.36
+Frame 6,120,000/10,000,000 steps (24,480,000 real frames) | Episode 15249 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 32.65
+Frame 6,130,000/10,000,000 steps (24,520,000 real frames) | Episode 15260 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 32.70
+Frame 6,140,000/10,000,000 steps (24,560,000 real frames) | Episode 15271 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 32.61
+Frame 6,150,000/10,000,000 steps (24,600,000 real frames) | Episode 15283 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 32.83
+Evaluation at 6,150,000 frames: 40.00
+Frame 6,160,000/10,000,000 steps (24,640,000 real frames) | Episode 15295 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 32.84
+Frame 6,170,000/10,000,000 steps (24,680,000 real frames) | Episode 15305 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 33.13
+Frame 6,180,000/10,000,000 steps (24,720,000 real frames) | Episode 15316 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 32.51
+Frame 6,190,000/10,000,000 steps (24,760,000 real frames) | Episode 15326 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 32.97
+Frame 6,200,000/10,000,000 steps (24,800,000 real frames) | Episode 15336 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 33.74
+Checkpoint saved: checkpoints/checkpoint_6200000.pth
+Evaluation at 6,200,000 frames: 31.20
+Frame 6,210,000/10,000,000 steps (24,840,000 real frames) | Episode 15346 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 34.63
+Frame 6,220,000/10,000,000 steps (24,880,000 real frames) | Episode 15358 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 34.68
+Frame 6,230,000/10,000,000 steps (24,920,000 real frames) | Episode 15368 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 35.37
+Frame 6,240,000/10,000,000 steps (24,960,000 real frames) | Episode 15380 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 34.68
+Frame 6,250,000/10,000,000 steps (25,000,000 real frames) | Episode 15391 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 34.77
+Evaluation at 6,250,000 frames: 47.30
+Frame 6,260,000/10,000,000 steps (25,040,000 real frames) | Episode 15402 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 34.33
+Frame 6,270,000/10,000,000 steps (25,080,000 real frames) | Episode 15414 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 33.62
+Frame 6,280,000/10,000,000 steps (25,120,000 real frames) | Episode 15426 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 32.85
+Frame 6,290,000/10,000,000 steps (25,160,000 real frames) | Episode 15437 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 32.23
+Frame 6,300,000/10,000,000 steps (25,200,000 real frames) | Episode 15447 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 31.18
+Checkpoint saved: checkpoints/checkpoint_6300000.pth
+Evaluation at 6,300,000 frames: 42.30
+Frame 6,310,000/10,000,000 steps (25,240,000 real frames) | Episode 15458 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 31.51
+Frame 6,320,000/10,000,000 steps (25,280,000 real frames) | Episode 15469 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 31.78
+Frame 6,330,000/10,000,000 steps (25,320,000 real frames) | Episode 15480 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 32.41
+Frame 6,340,000/10,000,000 steps (25,360,000 real frames) | Episode 15491 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 32.27
+Frame 6,350,000/10,000,000 steps (25,400,000 real frames) | Episode 15501 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 32.96
+Evaluation at 6,350,000 frames: 38.70
+Frame 6,360,000/10,000,000 steps (25,440,000 real frames) | Episode 15512 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 33.15
+Frame 6,370,000/10,000,000 steps (25,480,000 real frames) | Episode 15523 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 34.03
+Frame 6,380,000/10,000,000 steps (25,520,000 real frames) | Episode 15534 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 34.34
+Frame 6,390,000/10,000,000 steps (25,560,000 real frames) | Episode 15544 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 35.27
+Frame 6,400,000/10,000,000 steps (25,600,000 real frames) | Episode 15556 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 34.69
+Checkpoint saved: checkpoints/checkpoint_6400000.pth
+Evaluation at 6,400,000 frames: 36.30
+Frame 6,410,000/10,000,000 steps (25,640,000 real frames) | Episode 15569 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 32.90
+Frame 6,420,000/10,000,000 steps (25,680,000 real frames) | Episode 15579 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 33.57
+Frame 6,430,000/10,000,000 steps (25,720,000 real frames) | Episode 15590 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 33.75
+Frame 6,440,000/10,000,000 steps (25,760,000 real frames) | Episode 15600 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 33.89
+Frame 6,450,000/10,000,000 steps (25,800,000 real frames) | Episode 15609 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 34.66
+Evaluation at 6,450,000 frames: 43.50
+Frame 6,460,000/10,000,000 steps (25,840,000 real frames) | Episode 15620 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 34.81
+Frame 6,470,000/10,000,000 steps (25,880,000 real frames) | Episode 15630 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 35.14
+Frame 6,480,000/10,000,000 steps (25,920,000 real frames) | Episode 15640 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 34.75
+Frame 6,490,000/10,000,000 steps (25,960,000 real frames) | Episode 15651 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 34.58
+Frame 6,500,000/10,000,000 steps (26,000,000 real frames) | Episode 15660 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 35.94
+Checkpoint saved: checkpoints/checkpoint_6500000.pth
+Evaluation at 6,500,000 frames: 39.30
+Frame 6,510,000/10,000,000 steps (26,040,000 real frames) | Episode 15671 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 36.91
+Frame 6,520,000/10,000,000 steps (26,080,000 real frames) | Episode 15682 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 36.31
+Frame 6,530,000/10,000,000 steps (26,120,000 real frames) | Episode 15694 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 36.34
+Frame 6,540,000/10,000,000 steps (26,160,000 real frames) | Episode 15704 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 35.54
+Frame 6,550,000/10,000,000 steps (26,200,000 real frames) | Episode 15715 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 35.50
+Evaluation at 6,550,000 frames: 45.00
+Frame 6,560,000/10,000,000 steps (26,240,000 real frames) | Episode 15727 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 34.93
+Frame 6,570,000/10,000,000 steps (26,280,000 real frames) | Episode 15738 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 34.21
+Frame 6,580,000/10,000,000 steps (26,320,000 real frames) | Episode 15749 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 34.39
+Frame 6,590,000/10,000,000 steps (26,360,000 real frames) | Episode 15761 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 33.13
+Frame 6,600,000/10,000,000 steps (26,400,000 real frames) | Episode 15771 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 33.44
+Checkpoint saved: checkpoints/checkpoint_6600000.pth
+Evaluation at 6,600,000 frames: 38.40
+Frame 6,610,000/10,000,000 steps (26,440,000 real frames) | Episode 15782 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 33.35
+Frame 6,620,000/10,000,000 steps (26,480,000 real frames) | Episode 15792 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 33.69
+Frame 6,630,000/10,000,000 steps (26,520,000 real frames) | Episode 15802 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 34.88
+Frame 6,640,000/10,000,000 steps (26,560,000 real frames) | Episode 15812 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 35.00
+Frame 6,650,000/10,000,000 steps (26,600,000 real frames) | Episode 15822 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 35.70
+Evaluation at 6,650,000 frames: 46.20
+Frame 6,660,000/10,000,000 steps (26,640,000 real frames) | Episode 15834 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 35.56
+Frame 6,670,000/10,000,000 steps (26,680,000 real frames) | Episode 15843 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 36.52
+Frame 6,680,000/10,000,000 steps (26,720,000 real frames) | Episode 15854 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 37.00
+Frame 6,690,000/10,000,000 steps (26,760,000 real frames) | Episode 15866 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 36.26
+Frame 6,700,000/10,000,000 steps (26,800,000 real frames) | Episode 15877 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 35.91
+Checkpoint saved: checkpoints/checkpoint_6700000.pth
+Evaluation at 6,700,000 frames: 50.00
+Frame 6,710,000/10,000,000 steps (26,840,000 real frames) | Episode 15887 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 35.78
+Frame 6,720,000/10,000,000 steps (26,880,000 real frames) | Episode 15897 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 35.81
+Frame 6,730,000/10,000,000 steps (26,920,000 real frames) | Episode 15909 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 35.80
+Frame 6,740,000/10,000,000 steps (26,960,000 real frames) | Episode 15920 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 34.62
+Frame 6,750,000/10,000,000 steps (27,000,000 real frames) | Episode 15930 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 35.52
+Evaluation at 6,750,000 frames: 49.30
+Frame 6,760,000/10,000,000 steps (27,040,000 real frames) | Episode 15941 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 35.06
+Frame 6,770,000/10,000,000 steps (27,080,000 real frames) | Episode 15951 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 35.19
+Frame 6,780,000/10,000,000 steps (27,120,000 real frames) | Episode 15963 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 35.66
+Frame 6,790,000/10,000,000 steps (27,160,000 real frames) | Episode 15974 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 35.24
+Frame 6,800,000/10,000,000 steps (27,200,000 real frames) | Episode 15985 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 35.59
+Checkpoint saved: checkpoints/checkpoint_6800000.pth
+Evaluation at 6,800,000 frames: 36.90
+Frame 6,810,000/10,000,000 steps (27,240,000 real frames) | Episode 15996 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 34.43
+Frame 6,820,000/10,000,000 steps (27,280,000 real frames) | Episode 16006 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 34.81
+Frame 6,830,000/10,000,000 steps (27,320,000 real frames) | Episode 16018 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 34.81
+Frame 6,840,000/10,000,000 steps (27,360,000 real frames) | Episode 16029 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 34.01
+Frame 6,850,000/10,000,000 steps (27,400,000 real frames) | Episode 16039 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 33.86
+Evaluation at 6,850,000 frames: 66.80
+Frame 6,860,000/10,000,000 steps (27,440,000 real frames) | Episode 16051 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 33.69
+Frame 6,870,000/10,000,000 steps (27,480,000 real frames) | Episode 16063 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 33.41
+Frame 6,880,000/10,000,000 steps (27,520,000 real frames) | Episode 16073 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 33.77
+Frame 6,890,000/10,000,000 steps (27,560,000 real frames) | Episode 16084 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 33.75
+Frame 6,900,000/10,000,000 steps (27,600,000 real frames) | Episode 16094 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 34.97
+Checkpoint saved: checkpoints/checkpoint_6900000.pth
+Evaluation at 6,900,000 frames: 42.50
+Frame 6,910,000/10,000,000 steps (27,640,000 real frames) | Episode 16105 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 35.05
+Frame 6,920,000/10,000,000 steps (27,680,000 real frames) | Episode 16116 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 35.15
+Frame 6,930,000/10,000,000 steps (27,720,000 real frames) | Episode 16129 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 34.77
+Frame 6,940,000/10,000,000 steps (27,760,000 real frames) | Episode 16138 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 35.30
+Frame 6,950,000/10,000,000 steps (27,800,000 real frames) | Episode 16149 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 35.69
+Evaluation at 6,950,000 frames: 48.90
+Frame 6,960,000/10,000,000 steps (27,840,000 real frames) | Episode 16159 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 35.98
+Frame 6,970,000/10,000,000 steps (27,880,000 real frames) | Episode 16170 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 36.47
+Frame 6,980,000/10,000,000 steps (27,920,000 real frames) | Episode 16181 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 36.45
+Frame 6,990,000/10,000,000 steps (27,960,000 real frames) | Episode 16191 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 35.74
+Frame 7,000,000/10,000,000 steps (28,000,000 real frames) | Episode 16202 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 35.24
+Checkpoint saved: checkpoints/checkpoint_7000000.pth
+Evaluation at 7,000,000 frames: 48.10
+Frame 7,010,000/10,000,000 steps (28,040,000 real frames) | Episode 16214 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 34.68
+Frame 7,020,000/10,000,000 steps (28,080,000 real frames) | Episode 16224 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 34.89
+Frame 7,030,000/10,000,000 steps (28,120,000 real frames) | Episode 16233 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 35.11
+Frame 7,040,000/10,000,000 steps (28,160,000 real frames) | Episode 16246 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 33.98
+Frame 7,050,000/10,000,000 steps (28,200,000 real frames) | Episode 16257 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 33.25
+Evaluation at 7,050,000 frames: 40.70
+Frame 7,060,000/10,000,000 steps (28,240,000 real frames) | Episode 16270 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 34.61
+Frame 7,070,000/10,000,000 steps (28,280,000 real frames) | Episode 16280 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 34.74
+Frame 7,080,000/10,000,000 steps (28,320,000 real frames) | Episode 16291 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 36.73
+Frame 7,090,000/10,000,000 steps (28,360,000 real frames) | Episode 16301 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 37.43
+Frame 7,100,000/10,000,000 steps (28,400,000 real frames) | Episode 16312 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 38.21
+Checkpoint saved: checkpoints/checkpoint_7100000.pth
+Evaluation at 7,100,000 frames: 47.70
+Frame 7,110,000/10,000,000 steps (28,440,000 real frames) | Episode 16323 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 39.51
+Frame 7,120,000/10,000,000 steps (28,480,000 real frames) | Episode 16334 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 38.53
+Frame 7,130,000/10,000,000 steps (28,520,000 real frames) | Episode 16343 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 40.28
+Frame 7,140,000/10,000,000 steps (28,560,000 real frames) | Episode 16353 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 40.67
+Frame 7,150,000/10,000,000 steps (28,600,000 real frames) | Episode 16365 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 38.59
+Evaluation at 7,150,000 frames: 35.60
+Frame 7,160,000/10,000,000 steps (28,640,000 real frames) | Episode 16375 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 39.07
+Frame 7,170,000/10,000,000 steps (28,680,000 real frames) | Episode 16384 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 38.26
+Frame 7,180,000/10,000,000 steps (28,720,000 real frames) | Episode 16396 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 37.64
+Frame 7,190,000/10,000,000 steps (28,760,000 real frames) | Episode 16406 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 37.50
+Frame 7,200,000/10,000,000 steps (28,800,000 real frames) | Episode 16416 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 38.71
+Checkpoint saved: checkpoints/checkpoint_7200000.pth
+Evaluation at 7,200,000 frames: 40.30
+Frame 7,210,000/10,000,000 steps (28,840,000 real frames) | Episode 16427 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 37.15
+Frame 7,220,000/10,000,000 steps (28,880,000 real frames) | Episode 16436 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 38.77
+Frame 7,230,000/10,000,000 steps (28,920,000 real frames) | Episode 16445 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 38.88
+Frame 7,240,000/10,000,000 steps (28,960,000 real frames) | Episode 16455 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 39.04
+Frame 7,250,000/10,000,000 steps (29,000,000 real frames) | Episode 16465 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 39.95
+Evaluation at 7,250,000 frames: 47.70
+Frame 7,260,000/10,000,000 steps (29,040,000 real frames) | Episode 16474 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 40.03
+Frame 7,270,000/10,000,000 steps (29,080,000 real frames) | Episode 16484 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 39.99
+Frame 7,280,000/10,000,000 steps (29,120,000 real frames) | Episode 16494 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 41.13
+Frame 7,290,000/10,000,000 steps (29,160,000 real frames) | Episode 16505 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 41.06
+Frame 7,300,000/10,000,000 steps (29,200,000 real frames) | Episode 16516 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 42.67
+Checkpoint saved: checkpoints/checkpoint_7300000.pth
+Evaluation at 7,300,000 frames: 53.40
+Frame 7,310,000/10,000,000 steps (29,240,000 real frames) | Episode 16526 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 42.87
+Frame 7,320,000/10,000,000 steps (29,280,000 real frames) | Episode 16535 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 42.47
+Frame 7,330,000/10,000,000 steps (29,320,000 real frames) | Episode 16545 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 42.59
+Frame 7,340,000/10,000,000 steps (29,360,000 real frames) | Episode 16555 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 43.01
+Frame 7,350,000/10,000,000 steps (29,400,000 real frames) | Episode 16565 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 42.80
+Evaluation at 7,350,000 frames: 43.50
+Frame 7,360,000/10,000,000 steps (29,440,000 real frames) | Episode 16575 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 42.76
+Frame 7,370,000/10,000,000 steps (29,480,000 real frames) | Episode 16585 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 42.32
+Frame 7,380,000/10,000,000 steps (29,520,000 real frames) | Episode 16594 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 42.72
+Frame 7,390,000/10,000,000 steps (29,560,000 real frames) | Episode 16605 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 42.87
+Frame 7,400,000/10,000,000 steps (29,600,000 real frames) | Episode 16614 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 40.79
+Checkpoint saved: checkpoints/checkpoint_7400000.pth
+Evaluation at 7,400,000 frames: 53.30
+Frame 7,410,000/10,000,000 steps (29,640,000 real frames) | Episode 16624 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 40.69
+Frame 7,420,000/10,000,000 steps (29,680,000 real frames) | Episode 16635 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 40.44
+Frame 7,430,000/10,000,000 steps (29,720,000 real frames) | Episode 16645 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 40.10
+Frame 7,440,000/10,000,000 steps (29,760,000 real frames) | Episode 16656 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 39.25
+Frame 7,450,000/10,000,000 steps (29,800,000 real frames) | Episode 16666 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 39.32
+Evaluation at 7,450,000 frames: 54.90
+Frame 7,460,000/10,000,000 steps (29,840,000 real frames) | Episode 16675 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 40.00
+Frame 7,470,000/10,000,000 steps (29,880,000 real frames) | Episode 16685 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 39.78
+Frame 7,480,000/10,000,000 steps (29,920,000 real frames) | Episode 16694 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 39.93
+Frame 7,490,000/10,000,000 steps (29,960,000 real frames) | Episode 16703 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 41.05
+Frame 7,500,000/10,000,000 steps (30,000,000 real frames) | Episode 16712 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 42.15
+Checkpoint saved: checkpoints/checkpoint_7500000.pth
+Evaluation at 7,500,000 frames: 48.30
+Frame 7,510,000/10,000,000 steps (30,040,000 real frames) | Episode 16723 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 41.78
+Frame 7,520,000/10,000,000 steps (30,080,000 real frames) | Episode 16733 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 41.54
+Frame 7,530,000/10,000,000 steps (30,120,000 real frames) | Episode 16743 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 41.81
+Frame 7,540,000/10,000,000 steps (30,160,000 real frames) | Episode 16753 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 41.55
+Frame 7,550,000/10,000,000 steps (30,200,000 real frames) | Episode 16764 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 41.87
+Evaluation at 7,550,000 frames: 39.10
+Frame 7,560,000/10,000,000 steps (30,240,000 real frames) | Episode 16775 | Epsilon 0.100 | Buffer 1,000,000 | FPS 330 | Reward(100ep) 39.82
+Frame 7,570,000/10,000,000 steps (30,280,000 real frames) | Episode 16785 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 40.39
+Frame 7,580,000/10,000,000 steps (30,320,000 real frames) | Episode 16795 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 39.35
+Frame 7,590,000/10,000,000 steps (30,360,000 real frames) | Episode 16805 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 37.84
+Frame 7,600,000/10,000,000 steps (30,400,000 real frames) | Episode 16816 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 37.23
+Checkpoint saved: checkpoints/checkpoint_7600000.pth
+Evaluation at 7,600,000 frames: 41.40
+Frame 7,610,000/10,000,000 steps (30,440,000 real frames) | Episode 16827 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 37.09
+Frame 7,620,000/10,000,000 steps (30,480,000 real frames) | Episode 16836 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 38.83
+Frame 7,630,000/10,000,000 steps (30,520,000 real frames) | Episode 16846 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 38.72
+Frame 7,640,000/10,000,000 steps (30,560,000 real frames) | Episode 16857 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 38.74
+Frame 7,650,000/10,000,000 steps (30,600,000 real frames) | Episode 16867 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 39.66
+Evaluation at 7,650,000 frames: 45.90
+Frame 7,660,000/10,000,000 steps (30,640,000 real frames) | Episode 16878 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 39.96
+Frame 7,670,000/10,000,000 steps (30,680,000 real frames) | Episode 16888 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 39.83
+Frame 7,680,000/10,000,000 steps (30,720,000 real frames) | Episode 16898 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 39.57
+Frame 7,690,000/10,000,000 steps (30,760,000 real frames) | Episode 16908 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 39.57
+Frame 7,700,000/10,000,000 steps (30,800,000 real frames) | Episode 16918 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 39.17
+Checkpoint saved: checkpoints/checkpoint_7700000.pth
+Evaluation at 7,700,000 frames: 37.50
+Frame 7,710,000/10,000,000 steps (30,840,000 real frames) | Episode 16928 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 41.62
+Frame 7,720,000/10,000,000 steps (30,880,000 real frames) | Episode 16938 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 41.05
+Frame 7,730,000/10,000,000 steps (30,920,000 real frames) | Episode 16947 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 41.08
+Frame 7,740,000/10,000,000 steps (30,960,000 real frames) | Episode 16957 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 43.07
+Frame 7,750,000/10,000,000 steps (31,000,000 real frames) | Episode 16967 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 42.66
+Evaluation at 7,750,000 frames: 49.00
+Frame 7,760,000/10,000,000 steps (31,040,000 real frames) | Episode 16975 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 43.60
+Frame 7,770,000/10,000,000 steps (31,080,000 real frames) | Episode 16985 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 44.87
+Frame 7,780,000/10,000,000 steps (31,120,000 real frames) | Episode 16994 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 45.73
+Frame 7,790,000/10,000,000 steps (31,160,000 real frames) | Episode 17004 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 45.78
+Frame 7,800,000/10,000,000 steps (31,200,000 real frames) | Episode 17014 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 48.27
+Checkpoint saved: checkpoints/checkpoint_7800000.pth
+Evaluation at 7,800,000 frames: 46.10
+Frame 7,810,000/10,000,000 steps (31,240,000 real frames) | Episode 17023 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 49.74
+Frame 7,820,000/10,000,000 steps (31,280,000 real frames) | Episode 17033 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 49.30
+Frame 7,830,000/10,000,000 steps (31,320,000 real frames) | Episode 17042 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 48.92
+Frame 7,840,000/10,000,000 steps (31,360,000 real frames) | Episode 17053 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 47.40
+Frame 7,850,000/10,000,000 steps (31,400,000 real frames) | Episode 17064 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 48.20
+Evaluation at 7,850,000 frames: 52.90
+Frame 7,860,000/10,000,000 steps (31,440,000 real frames) | Episode 17075 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 47.23
+Frame 7,870,000/10,000,000 steps (31,480,000 real frames) | Episode 17083 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 46.43
+Frame 7,880,000/10,000,000 steps (31,520,000 real frames) | Episode 17092 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 46.70
+Frame 7,890,000/10,000,000 steps (31,560,000 real frames) | Episode 17103 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 48.54
+Frame 7,900,000/10,000,000 steps (31,600,000 real frames) | Episode 17112 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 47.87
+Checkpoint saved: checkpoints/checkpoint_7900000.pth
+Evaluation at 7,900,000 frames: 48.70
+Frame 7,910,000/10,000,000 steps (31,640,000 real frames) | Episode 17122 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 46.85
+Frame 7,920,000/10,000,000 steps (31,680,000 real frames) | Episode 17131 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 45.32
+Frame 7,930,000/10,000,000 steps (31,720,000 real frames) | Episode 17142 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 44.31
+Frame 7,940,000/10,000,000 steps (31,760,000 real frames) | Episode 17151 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 44.21
+Frame 7,950,000/10,000,000 steps (31,800,000 real frames) | Episode 17161 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 43.85
+Evaluation at 7,950,000 frames: 48.90
+Frame 7,960,000/10,000,000 steps (31,840,000 real frames) | Episode 17170 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 46.63
+Frame 7,970,000/10,000,000 steps (31,880,000 real frames) | Episode 17180 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 45.34
+Frame 7,980,000/10,000,000 steps (31,920,000 real frames) | Episode 17190 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 44.86
+Frame 7,990,000/10,000,000 steps (31,960,000 real frames) | Episode 17199 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 45.61
+Frame 8,000,000/10,000,000 steps (32,000,000 real frames) | Episode 17209 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 43.80
+Checkpoint saved: checkpoints/checkpoint_8000000.pth
+Evaluation at 8,000,000 frames: 40.90
+Frame 8,010,000/10,000,000 steps (32,040,000 real frames) | Episode 17219 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 42.50
+Frame 8,020,000/10,000,000 steps (32,080,000 real frames) | Episode 17230 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 41.64
+Frame 8,030,000/10,000,000 steps (32,120,000 real frames) | Episode 17239 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 43.04
+Frame 8,040,000/10,000,000 steps (32,160,000 real frames) | Episode 17249 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 44.07
+Frame 8,050,000/10,000,000 steps (32,200,000 real frames) | Episode 17259 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 42.55
+Evaluation at 8,050,000 frames: 55.50
+Frame 8,060,000/10,000,000 steps (32,240,000 real frames) | Episode 17268 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 41.32
+Frame 8,070,000/10,000,000 steps (32,280,000 real frames) | Episode 17278 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 42.44
+Frame 8,080,000/10,000,000 steps (32,320,000 real frames) | Episode 17286 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 43.24
+Frame 8,090,000/10,000,000 steps (32,360,000 real frames) | Episode 17296 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 43.83
+Frame 8,100,000/10,000,000 steps (32,400,000 real frames) | Episode 17306 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 43.01
+Checkpoint saved: checkpoints/checkpoint_8100000.pth
+Evaluation at 8,100,000 frames: 36.10
+Frame 8,110,000/10,000,000 steps (32,440,000 real frames) | Episode 17316 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 43.23
+Frame 8,120,000/10,000,000 steps (32,480,000 real frames) | Episode 17326 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 42.77
+Frame 8,130,000/10,000,000 steps (32,520,000 real frames) | Episode 17336 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 42.51
+Frame 8,140,000/10,000,000 steps (32,560,000 real frames) | Episode 17346 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 42.61
+Frame 8,150,000/10,000,000 steps (32,600,000 real frames) | Episode 17357 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 42.55
+Evaluation at 8,150,000 frames: 46.30
+Frame 8,160,000/10,000,000 steps (32,640,000 real frames) | Episode 17368 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 41.66
+Frame 8,170,000/10,000,000 steps (32,680,000 real frames) | Episode 17379 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 41.07
+Frame 8,180,000/10,000,000 steps (32,720,000 real frames) | Episode 17388 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 39.85
+Frame 8,190,000/10,000,000 steps (32,760,000 real frames) | Episode 17397 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 40.47
+Frame 8,200,000/10,000,000 steps (32,800,000 real frames) | Episode 17405 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 41.91
+Checkpoint saved: checkpoints/checkpoint_8200000.pth
+Evaluation at 8,200,000 frames: 64.90
+Frame 8,210,000/10,000,000 steps (32,840,000 real frames) | Episode 17416 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 42.38
+Frame 8,220,000/10,000,000 steps (32,880,000 real frames) | Episode 17426 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 44.12
+Frame 8,230,000/10,000,000 steps (32,920,000 real frames) | Episode 17435 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 44.82
+Frame 8,240,000/10,000,000 steps (32,960,000 real frames) | Episode 17444 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 47.36
+Frame 8,250,000/10,000,000 steps (33,000,000 real frames) | Episode 17455 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 46.82
+Evaluation at 8,250,000 frames: 77.30
+Frame 8,260,000/10,000,000 steps (33,040,000 real frames) | Episode 17464 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 46.89
+Frame 8,270,000/10,000,000 steps (33,080,000 real frames) | Episode 17474 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 46.76
+Frame 8,280,000/10,000,000 steps (33,120,000 real frames) | Episode 17484 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 47.32
+Frame 8,290,000/10,000,000 steps (33,160,000 real frames) | Episode 17494 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 49.67
+Frame 8,300,000/10,000,000 steps (33,200,000 real frames) | Episode 17503 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 48.77
+Checkpoint saved: checkpoints/checkpoint_8300000.pth
+Evaluation at 8,300,000 frames: 53.20
+Frame 8,310,000/10,000,000 steps (33,240,000 real frames) | Episode 17513 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 47.78
+Frame 8,320,000/10,000,000 steps (33,280,000 real frames) | Episode 17522 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 49.33
+Frame 8,330,000/10,000,000 steps (33,320,000 real frames) | Episode 17532 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 47.00
+Frame 8,340,000/10,000,000 steps (33,360,000 real frames) | Episode 17542 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 45.72
+Frame 8,350,000/10,000,000 steps (33,400,000 real frames) | Episode 17552 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 43.66
+Evaluation at 8,350,000 frames: 74.30
+Frame 8,360,000/10,000,000 steps (33,440,000 real frames) | Episode 17561 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 43.20
+Frame 8,370,000/10,000,000 steps (33,480,000 real frames) | Episode 17572 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 44.27
+Frame 8,380,000/10,000,000 steps (33,520,000 real frames) | Episode 17580 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 45.35
+Frame 8,390,000/10,000,000 steps (33,560,000 real frames) | Episode 17589 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 42.53
+Frame 8,400,000/10,000,000 steps (33,600,000 real frames) | Episode 17599 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 42.93
+Checkpoint saved: checkpoints/checkpoint_8400000.pth
+Evaluation at 8,400,000 frames: 57.00
+Frame 8,410,000/10,000,000 steps (33,640,000 real frames) | Episode 17608 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 44.04
+Frame 8,420,000/10,000,000 steps (33,680,000 real frames) | Episode 17618 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 43.31
+Frame 8,430,000/10,000,000 steps (33,720,000 real frames) | Episode 17626 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 43.94
+Frame 8,440,000/10,000,000 steps (33,760,000 real frames) | Episode 17636 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 44.77
+Frame 8,450,000/10,000,000 steps (33,800,000 real frames) | Episode 17644 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 46.22
+Evaluation at 8,450,000 frames: 53.80
+Frame 8,460,000/10,000,000 steps (33,840,000 real frames) | Episode 17654 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 46.90
+Frame 8,470,000/10,000,000 steps (33,880,000 real frames) | Episode 17663 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 45.91
+Frame 8,480,000/10,000,000 steps (33,920,000 real frames) | Episode 17673 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 47.19
+Frame 8,490,000/10,000,000 steps (33,960,000 real frames) | Episode 17682 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 47.30
+Frame 8,500,000/10,000,000 steps (34,000,000 real frames) | Episode 17691 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 48.36
+Checkpoint saved: checkpoints/checkpoint_8500000.pth
+Evaluation at 8,500,000 frames: 71.80
+Frame 8,510,000/10,000,000 steps (34,040,000 real frames) | Episode 17701 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 50.09
+Frame 8,520,000/10,000,000 steps (34,080,000 real frames) | Episode 17710 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 49.03
+Frame 8,530,000/10,000,000 steps (34,120,000 real frames) | Episode 17720 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 49.07
+Frame 8,540,000/10,000,000 steps (34,160,000 real frames) | Episode 17729 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 50.71
+Frame 8,550,000/10,000,000 steps (34,200,000 real frames) | Episode 17738 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 50.64
+Evaluation at 8,550,000 frames: 51.50
+Frame 8,560,000/10,000,000 steps (34,240,000 real frames) | Episode 17749 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 49.33
+Frame 8,570,000/10,000,000 steps (34,280,000 real frames) | Episode 17759 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 51.04
+Frame 8,580,000/10,000,000 steps (34,320,000 real frames) | Episode 17769 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 50.63
+Frame 8,590,000/10,000,000 steps (34,360,000 real frames) | Episode 17780 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 49.26
+Frame 8,600,000/10,000,000 steps (34,400,000 real frames) | Episode 17790 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 48.13
+Checkpoint saved: checkpoints/checkpoint_8600000.pth
+Evaluation at 8,600,000 frames: 50.40
+Frame 8,610,000/10,000,000 steps (34,440,000 real frames) | Episode 17800 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 47.68
+Frame 8,620,000/10,000,000 steps (34,480,000 real frames) | Episode 17809 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 47.72
+Frame 8,630,000/10,000,000 steps (34,520,000 real frames) | Episode 17819 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 48.71
+Frame 8,640,000/10,000,000 steps (34,560,000 real frames) | Episode 17828 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 46.51
+Frame 8,650,000/10,000,000 steps (34,600,000 real frames) | Episode 17837 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 47.63
+Evaluation at 8,650,000 frames: 68.70
+Frame 8,660,000/10,000,000 steps (34,640,000 real frames) | Episode 17847 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 49.49
+Frame 8,670,000/10,000,000 steps (34,680,000 real frames) | Episode 17856 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 50.90
+Frame 8,680,000/10,000,000 steps (34,720,000 real frames) | Episode 17864 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 50.61
+Frame 8,690,000/10,000,000 steps (34,760,000 real frames) | Episode 17874 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 49.19
+Frame 8,700,000/10,000,000 steps (34,800,000 real frames) | Episode 17884 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 51.71
+Checkpoint saved: checkpoints/checkpoint_8700000.pth
+Evaluation at 8,700,000 frames: 120.50
+Frame 8,710,000/10,000,000 steps (34,840,000 real frames) | Episode 17895 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 51.71
+Frame 8,720,000/10,000,000 steps (34,880,000 real frames) | Episode 17904 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 52.53
+Frame 8,730,000/10,000,000 steps (34,920,000 real frames) | Episode 17914 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 53.63
+Frame 8,740,000/10,000,000 steps (34,960,000 real frames) | Episode 17924 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 52.97
+Frame 8,750,000/10,000,000 steps (35,000,000 real frames) | Episode 17935 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 51.90
+Evaluation at 8,750,000 frames: 57.30
+Frame 8,760,000/10,000,000 steps (35,040,000 real frames) | Episode 17944 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 50.33
+Frame 8,770,000/10,000,000 steps (35,080,000 real frames) | Episode 17954 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 50.57
+Frame 8,780,000/10,000,000 steps (35,120,000 real frames) | Episode 17963 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 49.99
+Frame 8,790,000/10,000,000 steps (35,160,000 real frames) | Episode 17972 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 50.81
+Frame 8,800,000/10,000,000 steps (35,200,000 real frames) | Episode 17982 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 49.30
+Checkpoint saved: checkpoints/checkpoint_8800000.pth
+Evaluation at 8,800,000 frames: 62.60
+Frame 8,810,000/10,000,000 steps (35,240,000 real frames) | Episode 17991 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 50.14
+Frame 8,820,000/10,000,000 steps (35,280,000 real frames) | Episode 18000 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 49.01
+Frame 8,830,000/10,000,000 steps (35,320,000 real frames) | Episode 18010 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 48.54
+Frame 8,840,000/10,000,000 steps (35,360,000 real frames) | Episode 18019 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 47.93
+Frame 8,850,000/10,000,000 steps (35,400,000 real frames) | Episode 18029 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 51.30
+Evaluation at 8,850,000 frames: 80.70
+Frame 8,860,000/10,000,000 steps (35,440,000 real frames) | Episode 18039 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 51.87
+Frame 8,870,000/10,000,000 steps (35,480,000 real frames) | Episode 18049 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 50.22
+Frame 8,880,000/10,000,000 steps (35,520,000 real frames) | Episode 18059 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 49.92
+Frame 8,890,000/10,000,000 steps (35,560,000 real frames) | Episode 18067 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 49.84
+Frame 8,900,000/10,000,000 steps (35,600,000 real frames) | Episode 18075 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 50.49
+Checkpoint saved: checkpoints/checkpoint_8900000.pth
+Evaluation at 8,900,000 frames: 63.00
+Frame 8,910,000/10,000,000 steps (35,640,000 real frames) | Episode 18085 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 51.00
+Frame 8,920,000/10,000,000 steps (35,680,000 real frames) | Episode 18095 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 50.97
+Frame 8,930,000/10,000,000 steps (35,720,000 real frames) | Episode 18104 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 51.02
+Frame 8,940,000/10,000,000 steps (35,760,000 real frames) | Episode 18113 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 55.62
+Frame 8,950,000/10,000,000 steps (35,800,000 real frames) | Episode 18122 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 54.79
+Evaluation at 8,950,000 frames: 96.30
+Frame 8,960,000/10,000,000 steps (35,840,000 real frames) | Episode 18130 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 55.50
+Frame 8,970,000/10,000,000 steps (35,880,000 real frames) | Episode 18140 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 55.48
+Frame 8,980,000/10,000,000 steps (35,920,000 real frames) | Episode 18150 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 55.68
+Frame 8,990,000/10,000,000 steps (35,960,000 real frames) | Episode 18159 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 59.12
+Frame 9,000,000/10,000,000 steps (36,000,000 real frames) | Episode 18169 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 58.83
+Checkpoint saved: checkpoints/checkpoint_9000000.pth
+Evaluation at 9,000,000 frames: 53.30
+Frame 9,010,000/10,000,000 steps (36,040,000 real frames) | Episode 18180 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 58.13
+Frame 9,020,000/10,000,000 steps (36,080,000 real frames) | Episode 18189 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 59.65
+Frame 9,030,000/10,000,000 steps (36,120,000 real frames) | Episode 18198 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 59.18
+Frame 9,040,000/10,000,000 steps (36,160,000 real frames) | Episode 18208 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 56.33
+Frame 9,050,000/10,000,000 steps (36,200,000 real frames) | Episode 18217 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 55.80
+Evaluation at 9,050,000 frames: 54.10
+Frame 9,060,000/10,000,000 steps (36,240,000 real frames) | Episode 18227 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 53.05
+Frame 9,070,000/10,000,000 steps (36,280,000 real frames) | Episode 18236 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 53.04
+Frame 9,080,000/10,000,000 steps (36,320,000 real frames) | Episode 18245 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 53.75
+Frame 9,090,000/10,000,000 steps (36,360,000 real frames) | Episode 18255 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 50.88
+Frame 9,100,000/10,000,000 steps (36,400,000 real frames) | Episode 18264 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 50.33
+Checkpoint saved: checkpoints/checkpoint_9100000.pth
+Evaluation at 9,100,000 frames: 61.70
+Frame 9,110,000/10,000,000 steps (36,440,000 real frames) | Episode 18274 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 51.50
+Frame 9,120,000/10,000,000 steps (36,480,000 real frames) | Episode 18284 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 50.74
+Frame 9,130,000/10,000,000 steps (36,520,000 real frames) | Episode 18293 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 48.98
+Frame 9,140,000/10,000,000 steps (36,560,000 real frames) | Episode 18303 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 52.14
+Frame 9,150,000/10,000,000 steps (36,600,000 real frames) | Episode 18312 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 52.65
+Evaluation at 9,150,000 frames: 93.20
+Frame 9,160,000/10,000,000 steps (36,640,000 real frames) | Episode 18323 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 51.63
+Frame 9,170,000/10,000,000 steps (36,680,000 real frames) | Episode 18333 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 49.69
+Frame 9,180,000/10,000,000 steps (36,720,000 real frames) | Episode 18342 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 51.48
+Frame 9,190,000/10,000,000 steps (36,760,000 real frames) | Episode 18353 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 51.65
+Frame 9,200,000/10,000,000 steps (36,800,000 real frames) | Episode 18362 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 53.27
+Checkpoint saved: checkpoints/checkpoint_9200000.pth
+Evaluation at 9,200,000 frames: 79.70
+Frame 9,210,000/10,000,000 steps (36,840,000 real frames) | Episode 18372 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 52.78
+Frame 9,220,000/10,000,000 steps (36,880,000 real frames) | Episode 18381 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 53.33
+Frame 9,230,000/10,000,000 steps (36,920,000 real frames) | Episode 18390 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 54.59
+Frame 9,240,000/10,000,000 steps (36,960,000 real frames) | Episode 18400 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 51.30
+Frame 9,250,000/10,000,000 steps (37,000,000 real frames) | Episode 18409 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 49.76
+Evaluation at 9,250,000 frames: 64.20
+Frame 9,260,000/10,000,000 steps (37,040,000 real frames) | Episode 18418 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 52.11
+Frame 9,270,000/10,000,000 steps (37,080,000 real frames) | Episode 18427 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 54.73
+Frame 9,280,000/10,000,000 steps (37,120,000 real frames) | Episode 18435 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 55.43
+Frame 9,290,000/10,000,000 steps (37,160,000 real frames) | Episode 18445 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 54.83
+Frame 9,300,000/10,000,000 steps (37,200,000 real frames) | Episode 18455 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 54.90
+Checkpoint saved: checkpoints/checkpoint_9300000.pth
+Evaluation at 9,300,000 frames: 73.60
+Frame 9,310,000/10,000,000 steps (37,240,000 real frames) | Episode 18465 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 57.39
+Frame 9,320,000/10,000,000 steps (37,280,000 real frames) | Episode 18475 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 60.02
+Frame 9,330,000/10,000,000 steps (37,320,000 real frames) | Episode 18484 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 59.61
+Frame 9,340,000/10,000,000 steps (37,360,000 real frames) | Episode 18493 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 58.75
+Frame 9,350,000/10,000,000 steps (37,400,000 real frames) | Episode 18502 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 59.57
+Evaluation at 9,350,000 frames: 103.30
+Frame 9,360,000/10,000,000 steps (37,440,000 real frames) | Episode 18511 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 63.65
+Frame 9,370,000/10,000,000 steps (37,480,000 real frames) | Episode 18520 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 61.89
+Frame 9,380,000/10,000,000 steps (37,520,000 real frames) | Episode 18529 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 58.98
+Frame 9,390,000/10,000,000 steps (37,560,000 real frames) | Episode 18540 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 58.31
+Frame 9,400,000/10,000,000 steps (37,600,000 real frames) | Episode 18549 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 57.40
+Checkpoint saved: checkpoints/checkpoint_9400000.pth
+Evaluation at 9,400,000 frames: 45.70
+Frame 9,410,000/10,000,000 steps (37,640,000 real frames) | Episode 18560 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 56.75
+Frame 9,420,000/10,000,000 steps (37,680,000 real frames) | Episode 18569 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 54.63
+Frame 9,430,000/10,000,000 steps (37,720,000 real frames) | Episode 18578 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 53.14
+Frame 9,440,000/10,000,000 steps (37,760,000 real frames) | Episode 18588 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 52.45
+Frame 9,450,000/10,000,000 steps (37,800,000 real frames) | Episode 18596 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 53.08
+Evaluation at 9,450,000 frames: 55.40
+Frame 9,460,000/10,000,000 steps (37,840,000 real frames) | Episode 18607 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 48.50
+Frame 9,470,000/10,000,000 steps (37,880,000 real frames) | Episode 18617 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 47.61
+Frame 9,480,000/10,000,000 steps (37,920,000 real frames) | Episode 18627 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 46.61
+Frame 9,490,000/10,000,000 steps (37,960,000 real frames) | Episode 18636 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 47.24
+Frame 9,500,000/10,000,000 steps (38,000,000 real frames) | Episode 18646 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 48.56
+Checkpoint saved: checkpoints/checkpoint_9500000.pth
+Evaluation at 9,500,000 frames: 62.60
+Frame 9,510,000/10,000,000 steps (38,040,000 real frames) | Episode 18655 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 46.58
+Frame 9,520,000/10,000,000 steps (38,080,000 real frames) | Episode 18664 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 47.87
+Frame 9,530,000/10,000,000 steps (38,120,000 real frames) | Episode 18674 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 46.81
+Frame 9,540,000/10,000,000 steps (38,160,000 real frames) | Episode 18685 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 46.45
+Frame 9,550,000/10,000,000 steps (38,200,000 real frames) | Episode 18695 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 44.54
+Evaluation at 9,550,000 frames: 68.50
+Frame 9,560,000/10,000,000 steps (38,240,000 real frames) | Episode 18705 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 45.09
+Frame 9,570,000/10,000,000 steps (38,280,000 real frames) | Episode 18714 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 45.49
+Frame 9,580,000/10,000,000 steps (38,320,000 real frames) | Episode 18723 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 45.30
+Frame 9,590,000/10,000,000 steps (38,360,000 real frames) | Episode 18733 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 44.37
+Frame 9,600,000/10,000,000 steps (38,400,000 real frames) | Episode 18742 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 46.46
+Checkpoint saved: checkpoints/checkpoint_9600000.pth
+Evaluation at 9,600,000 frames: 63.50
+Frame 9,610,000/10,000,000 steps (38,440,000 real frames) | Episode 18752 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 47.09
+Frame 9,620,000/10,000,000 steps (38,480,000 real frames) | Episode 18762 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 50.45
+Frame 9,630,000/10,000,000 steps (38,520,000 real frames) | Episode 18771 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 52.87
+Frame 9,640,000/10,000,000 steps (38,560,000 real frames) | Episode 18780 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 53.70
+Frame 9,650,000/10,000,000 steps (38,600,000 real frames) | Episode 18790 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 54.73
+Evaluation at 9,650,000 frames: 93.90
+Frame 9,660,000/10,000,000 steps (38,640,000 real frames) | Episode 18799 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 55.80
+Frame 9,670,000/10,000,000 steps (38,680,000 real frames) | Episode 18808 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 56.25
+Frame 9,680,000/10,000,000 steps (38,720,000 real frames) | Episode 18818 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 56.93
+Frame 9,690,000/10,000,000 steps (38,760,000 real frames) | Episode 18826 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 58.59
+Frame 9,700,000/10,000,000 steps (38,800,000 real frames) | Episode 18835 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 60.68
+Checkpoint saved: checkpoints/checkpoint_9700000.pth
+Evaluation at 9,700,000 frames: 69.00
+Frame 9,710,000/10,000,000 steps (38,840,000 real frames) | Episode 18844 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 59.08
+Frame 9,720,000/10,000,000 steps (38,880,000 real frames) | Episode 18851 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 60.31
+Frame 9,730,000/10,000,000 steps (38,920,000 real frames) | Episode 18861 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 57.79
+Frame 9,740,000/10,000,000 steps (38,960,000 real frames) | Episode 18870 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 55.04
+Frame 9,750,000/10,000,000 steps (39,000,000 real frames) | Episode 18880 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 53.99
+Evaluation at 9,750,000 frames: 70.80
+Frame 9,760,000/10,000,000 steps (39,040,000 real frames) | Episode 18889 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 56.40
+Frame 9,770,000/10,000,000 steps (39,080,000 real frames) | Episode 18898 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 56.47
+Frame 9,780,000/10,000,000 steps (39,120,000 real frames) | Episode 18907 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 58.05
+Frame 9,790,000/10,000,000 steps (39,160,000 real frames) | Episode 18916 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 57.71
+Frame 9,800,000/10,000,000 steps (39,200,000 real frames) | Episode 18925 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 56.48
+Checkpoint saved: checkpoints/checkpoint_9800000.pth
+Evaluation at 9,800,000 frames: 89.00
+Frame 9,810,000/10,000,000 steps (39,240,000 real frames) | Episode 18934 | Epsilon 0.100 | Buffer 1,000,000 | FPS 331 | Reward(100ep) 59.00
+Frame 9,820,000/10,000,000 steps (39,280,000 real frames) | Episode 18944 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 58.58
+Frame 9,830,000/10,000,000 steps (39,320,000 real frames) | Episode 18954 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 57.79
+Frame 9,840,000/10,000,000 steps (39,360,000 real frames) | Episode 18963 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 58.00
+Frame 9,850,000/10,000,000 steps (39,400,000 real frames) | Episode 18972 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 59.41
+Evaluation at 9,850,000 frames: 113.60
+Frame 9,860,000/10,000,000 steps (39,440,000 real frames) | Episode 18982 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 61.53
+Frame 9,870,000/10,000,000 steps (39,480,000 real frames) | Episode 18990 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 58.87
+Frame 9,880,000/10,000,000 steps (39,520,000 real frames) | Episode 19000 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 60.22
+Frame 9,890,000/10,000,000 steps (39,560,000 real frames) | Episode 19009 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 60.26
+Frame 9,900,000/10,000,000 steps (39,600,000 real frames) | Episode 19018 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 59.34
+Checkpoint saved: checkpoints/checkpoint_9900000.pth
+Evaluation at 9,900,000 frames: 58.40
+Frame 9,910,000/10,000,000 steps (39,640,000 real frames) | Episode 19027 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 60.18
+Frame 9,920,000/10,000,000 steps (39,680,000 real frames) | Episode 19037 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 57.08
+Frame 9,930,000/10,000,000 steps (39,720,000 real frames) | Episode 19046 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 58.09
+Frame 9,940,000/10,000,000 steps (39,760,000 real frames) | Episode 19057 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 56.84
+Frame 9,950,000/10,000,000 steps (39,800,000 real frames) | Episode 19066 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 54.97
+Evaluation at 9,950,000 frames: 62.50
+Frame 9,960,000/10,000,000 steps (39,840,000 real frames) | Episode 19074 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 56.06
+Frame 9,970,000/10,000,000 steps (39,880,000 real frames) | Episode 19083 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 55.60
+Frame 9,980,000/10,000,000 steps (39,920,000 real frames) | Episode 19092 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 52.70
+Frame 9,990,000/10,000,000 steps (39,960,000 real frames) | Episode 19102 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 53.03
+Frame 10,000,000/10,000,000 steps (40,000,000 real frames) | Episode 19110 | Epsilon 0.100 | Buffer 1,000,000 | FPS 332 | Reward(100ep) 52.51
+Checkpoint saved: checkpoints/checkpoint_10000000.pth
+Evaluation at 10,000,000 frames: 90.30
+Training complete!
+Final model saved: checkpoints/final_model.pth
+--------------------------------------------------
+Training Summary:
+  Total episodes: 19110
+  Total frames: 10,000,000
+  Mean reward (last 100 ep): 52.51
+  Max episode reward: 373.00
+  Training time: 30162.13s
