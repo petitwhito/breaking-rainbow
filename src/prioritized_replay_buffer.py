@@ -31,6 +31,12 @@ class PrioritizedReplayBuffer:
         self.capacity = capacity
         self.max_priority = 1.0
         self.frame_count = 0
+        # Ablation fix (run A): max_priority used to be monotone historical,
+        # so one early TD-error spike fixed the insertion priority of every
+        # later transition. It is now recomputed from the tree leaves,
+        # throttled so the O(capacity) scan stays negligible.
+        self._updates_since_max_recompute = 0
+        self.MAX_RECOMPUTE_EVERY = 100  # update_priorities() calls
         
         # Allow overriding hyperparameters
         self.ALPHA = alpha if alpha is not None else self.ALPHA
@@ -118,13 +124,26 @@ class PrioritizedReplayBuffer:
         
         return states, actions, rewards, next_states, dones, indices, weights
     
+    def _recompute_max_priority(self):
+        """Insertion priority = current maximum leaf priority in the tree.
+
+        Leaves live at tree[capacity-1 : 2*capacity-1]; untouched leaves
+        are 0, so the max is exact. Falls back to 1.0 on an empty tree.
+        """
+        leaves = self.tree.tree[self.capacity - 1:]
+        current_max = float(leaves.max()) if leaves.size else 0.0
+        self.max_priority = current_max if current_max > 0 else 1.0
+        self._updates_since_max_recompute = 0
+
     def update_priorities(self, indices, td_errors):
         """Update priorities based on TD errors."""
         td_errors = np.abs(td_errors)
         for idx, error in zip(indices, td_errors):
             priority = (error + self.EPSILON) ** self.ALPHA
             self.tree.update(idx, priority)
-            self.max_priority = max(self.max_priority, priority)
+        self._updates_since_max_recompute += 1
+        if self._updates_since_max_recompute >= self.MAX_RECOMPUTE_EVERY:
+            self._recompute_max_priority()
     
     def __len__(self):
         """
