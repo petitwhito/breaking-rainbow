@@ -4,6 +4,7 @@ Based on Mnih et al., 2013 (arXiv:1312.5602)
 """
 
 import os
+import random
 import time
 import numpy as np
 import gymnasium as gym
@@ -23,6 +24,15 @@ from src.preprocessing import AtariPreprocessor
 from src.agent import DQNAgent
 
 
+def set_seed(seed):
+    """Seed every RNG used by training/evaluation for reproducible runs."""
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(seed)
+
+
 class Trainer:
     """Handles the training loop for DQN agent."""
     
@@ -39,6 +49,18 @@ class Trainer:
             height=config.FRAME_HEIGHT,
             num_frames=config.FRAME_STACK
         )
+
+        # Evaluation gets its OWN env + preprocessor. Sharing them with
+        # training corrupts both: evaluate() overwrites the training
+        # frame stack / previous_frame, and training resumes from an
+        # env state left at the end of an eval episode.
+        self.eval_env = gym.make(config.ENV_NAME, frameskip=1, repeat_action_probability=0.0)
+        self.eval_preprocessor = AtariPreprocessor(
+            width=config.FRAME_WIDTH,
+            height=config.FRAME_HEIGHT,
+            num_frames=config.FRAME_STACK
+        )
+        self.best_eval_reward = float('-inf')
         self.agent = DQNAgent(self.num_actions, config)
         
         # Logging
@@ -58,17 +80,19 @@ class Trainer:
         self.log_file.write(message + '\n')
         self.log_file.flush()
         
-    def _reset_env(self):
-        """Reset environment with no-op start and fire action."""
-        obs, _ = self.env.reset()
-        
+    def _reset_env(self, env=None, preprocessor=None, seed=None):
+        """Reset an environment with no-op start and fire action."""
+        env = self.env if env is None else env
+        preprocessor = self.preprocessor if preprocessor is None else preprocessor
+        obs, _ = env.reset(seed=seed)
+
         if self.config.NO_OP_MAX > 0:
             no_op_steps = np.random.randint(1, self.config.NO_OP_MAX + 1)
             for _ in range(no_op_steps):
-                obs, _, _, _, _ = self.env.step(0)
-        
-        obs, _, _, _, _ = self.env.step(1)
-        return self.preprocessor.reset(obs)
+                obs, _, _, _, _ = env.step(0)
+
+        obs, _, _, _, _ = env.step(1)
+        return preprocessor.reset(obs)
 
     def train(self, resume_from_frame=0):
         """Main training loop."""
@@ -176,9 +200,15 @@ class Trainer:
             
             # Evaluation
             if total_frames % self.config.EVAL_INTERVAL == 0:
-                eval_reward = self.evaluate()
-                self.writer.add_scalar('eval/mean_reward', eval_reward, total_frames)
-                self.log(f"Evaluation at {total_frames:,} steps: {eval_reward:.2f}")
+                eval_mean, eval_std = self.evaluate(seed=getattr(self.config, 'SEED', None))
+                self.writer.add_scalar('eval/mean_reward', eval_mean, total_frames)
+                self.writer.add_scalar('eval/std_reward', eval_std, total_frames)
+                self.log(f"Evaluation at {total_frames:,} steps: {eval_mean:.2f} +- {eval_std:.2f} "
+                         f"({self.config.EVAL_EPISODES} episodes, eps={self.config.EVAL_EPSILON})")
+                if eval_mean > self.best_eval_reward:
+                    self.best_eval_reward = eval_mean
+                    self.agent.save('checkpoints/best_model.pth')
+                    self.log(f"New best eval: {eval_mean:.2f} -> checkpoints/best_model.pth")
             
             if done:
                 self.episode_rewards.append(episode_reward)
@@ -214,49 +244,64 @@ class Trainer:
         self.writer.close()
         self.log_file.close()
         self.env.close()
+        self.eval_env.close()
     
-    def evaluate(self):
-        """Evaluate the agent."""
+    def evaluate(self, seed=None):
+        """Evaluate on the dedicated eval env. Returns (mean, std).
+
+        Uses config.EVAL_EPSILON (previously unused) so the in-training
+        protocol matches the documented one, and seeds each episode
+        deterministically when a base seed is given.
+        """
         self.agent.q_network.eval()
         eval_rewards = []
-        
-        for _ in range(self.config.EVAL_EPISODES):
-            state = self._reset_env()
+
+        for ep in range(self.config.EVAL_EPISODES):
+            ep_seed = None if seed is None else seed + ep
+            state = self._reset_env(self.eval_env, self.eval_preprocessor, seed=ep_seed)
             episode_reward = 0
             done = False
             lives = 5
-            
+
             while not done:
-                action = self.agent.select_action(state, training=False)
-                
+                action = self.agent.select_action(
+                    state, training=False, eval_epsilon=self.config.EVAL_EPSILON
+                )
+
                 total_reward = 0
                 info = {}
                 for _ in range(self.config.FRAME_SKIP):
-                    obs, reward, terminated, truncated, info = self.env.step(action)
+                    obs, reward, terminated, truncated, info = self.eval_env.step(action)
                     total_reward += reward
                     done = terminated or truncated
                     if done:
                         break
-                
+
                 current_lives = info.get('lives', lives)
                 if current_lives < lives and not done:
-                    obs, _, _, _, info = self.env.step(1)
+                    obs, _, _, _, info = self.eval_env.step(1)
                     lives = current_lives
-                
-                state = self.preprocessor.step(obs)
+
+                state = self.eval_preprocessor.step(obs)
                 episode_reward += total_reward
-            
+
             eval_rewards.append(episode_reward)
-        
+
         self.agent.q_network.train()
-        return np.mean(eval_rewards)
+        return float(np.mean(eval_rewards)), float(np.std(eval_rewards))
 
 
 def main():
     import argparse
     parser = argparse.ArgumentParser()
     parser.add_argument('--resume', type=str, default=None)
+    parser.add_argument('--seed', type=int, default=42)
+    parser.add_argument('--frames', type=int, default=None, help='Override TOTAL_FRAMES')
+    parser.add_argument('--eval-episodes', type=int, default=None)
+    parser.add_argument('--eval-epsilon', type=float, default=None)
     args = parser.parse_args()
+
+    set_seed(args.seed)
     
     os.makedirs('checkpoints', exist_ok=True)
     os.makedirs('logs', exist_ok=True)
@@ -265,7 +310,15 @@ def main():
         cudnn.benchmark = True
     
     config = DQNConfig()
+    config.SEED = args.seed
+    if args.frames is not None:
+        config.TOTAL_FRAMES = args.frames
+    if args.eval_episodes is not None:
+        config.EVAL_EPISODES = args.eval_episodes
+    if args.eval_epsilon is not None:
+        config.EVAL_EPSILON = args.eval_epsilon
     trainer = Trainer(config)
+    trainer.log(f"Seed: {args.seed} | eval episodes: {config.EVAL_EPISODES} | eval epsilon: {config.EVAL_EPSILON}")
     
     if args.resume:
         trainer.agent.load(args.resume)
