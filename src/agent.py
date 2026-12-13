@@ -127,9 +127,12 @@ class DQNAgent:
                 return q_values.argmax(dim=1).item()
     
     def update_epsilon(self):
-        if self.epsilon > self.config.EPSILON_END:
-            decay = (self.config.EPSILON_START - self.config.EPSILON_END) / self.config.EPSILON_DECAY_FRAMES
-            self.epsilon = max(self.config.EPSILON_END, self.epsilon - decay)
+        # Derive epsilon from frame_count (not from the previous epsilon
+        # value) so a resumed run keeps the schedule position it had
+        # reached instead of restarting exploration at EPSILON_START.
+        decay = (self.config.EPSILON_START - self.config.EPSILON_END) / self.config.EPSILON_DECAY_FRAMES
+        self.epsilon = max(self.config.EPSILON_END,
+                           self.config.EPSILON_START - decay * self.frame_count)
     
     def store_transition(self, state, action, reward, next_state, done):
         if self.config.REWARD_CLIP:
