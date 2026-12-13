@@ -3,6 +3,8 @@ Training script for DQN on Atari Breakout
 Based on Mnih et al., 2013 (arXiv:1312.5602)
 """
 
+import csv
+import json
 import os
 import random
 import time
@@ -36,8 +38,20 @@ def set_seed(seed):
 class Trainer:
     """Handles the training loop for DQN agent."""
     
-    def __init__(self, config):
+    def __init__(self, config, output_dir=None, run_name=None):
         self.config = config
+        # Ablation support: isolate every artifact of a run under output_dir
+        # so multi-seed runs never overwrite each other's logs/checkpoints.
+        self.output_dir = output_dir
+        self.run_name = run_name
+        if output_dir:
+            self.log_dir = os.path.join(output_dir, 'logs')
+            self.checkpoint_dir = os.path.join(output_dir, 'checkpoints')
+        else:
+            self.log_dir = 'logs'
+            self.checkpoint_dir = 'checkpoints'
+        os.makedirs(self.log_dir, exist_ok=True)
+        os.makedirs(self.checkpoint_dir, exist_ok=True)
         
         # Create environment
         self.env = gym.make(config.ENV_NAME, frameskip=1, repeat_action_probability=0.0)
@@ -64,11 +78,21 @@ class Trainer:
         self.agent = DQNAgent(self.num_actions, config)
         
         # Logging
-        self.writer = SummaryWriter(log_dir='logs')
+        self.writer = SummaryWriter(log_dir=self.log_dir)
         
         # Text log file
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        self.log_file = open(f'logs/training_{timestamp}.log', 'w')
+        self.log_file = open(os.path.join(self.log_dir, f'training_{timestamp}.log'), 'w')
+        # Machine-readable evaluation log: one row per evaluation, the input
+        # of the ablation AUC comparison (ablation_runner.py aggregate).
+        self.eval_csv_path = (os.path.join(output_dir, 'eval.csv')
+                              if output_dir else os.path.join('logs', 'eval.csv'))
+        self._eval_csv_file = open(self.eval_csv_path, 'w', newline='')
+        self._eval_csv_writer = csv.writer(self._eval_csv_file)
+        self._eval_csv_writer.writerow(
+            ['step', 'eval_mean', 'eval_std', 'eval_episodes',
+             'eval_epsilon', 'seed'])
+        self._eval_csv_file.flush()
         
         # Statistics
         self.episode_rewards = []
@@ -194,7 +218,7 @@ class Trainer:
             
             # Save checkpoint
             if total_frames % self.config.SAVE_INTERVAL == 0:
-                checkpoint_path = f'checkpoints/checkpoint_{total_frames}.pth'
+                checkpoint_path = os.path.join(self.checkpoint_dir, f'checkpoint_{total_frames}.pth')
                 self.agent.save(checkpoint_path)
                 self.log(f"Checkpoint saved: {checkpoint_path}")
             
@@ -205,10 +229,16 @@ class Trainer:
                 self.writer.add_scalar('eval/std_reward', eval_std, total_frames)
                 self.log(f"Evaluation at {total_frames:,} steps: {eval_mean:.2f} +- {eval_std:.2f} "
                          f"({self.config.EVAL_EPISODES} episodes, eps={self.config.EVAL_EPSILON})")
+                self._eval_csv_writer.writerow(
+                    [total_frames, f"{eval_mean:.4f}", f"{eval_std:.4f}",
+                     self.config.EVAL_EPISODES, self.config.EVAL_EPSILON,
+                     getattr(self.config, 'SEED', '')])
+                self._eval_csv_file.flush()
                 if eval_mean > self.best_eval_reward:
                     self.best_eval_reward = eval_mean
-                    self.agent.save('checkpoints/best_model.pth')
-                    self.log(f"New best eval: {eval_mean:.2f} -> checkpoints/best_model.pth")
+                    best_path = os.path.join(self.checkpoint_dir, 'best_model.pth')
+                    self.agent.save(best_path)
+                    self.log(f"New best eval: {eval_mean:.2f} -> {best_path}")
             
             if done:
                 self.episode_rewards.append(episode_reward)
@@ -224,9 +254,10 @@ class Trainer:
                 state = next_state
         
         # Final save
-        self.agent.save('checkpoints/final_model.pth')
+        final_path = os.path.join(self.checkpoint_dir, 'final_model.pth')
+        self.agent.save(final_path)
         self.log("Training complete!")
-        self.log(f"Final model saved: checkpoints/final_model.pth")
+        self.log(f"Final model saved: {final_path}")
         
         # Training summary
         training_time = time.time() - start_time
@@ -243,6 +274,7 @@ class Trainer:
         
         self.writer.close()
         self.log_file.close()
+        self._eval_csv_file.close()
         self.env.close()
         self.eval_env.close()
     
@@ -291,6 +323,63 @@ class Trainer:
         return float(np.mean(eval_rewards)), float(np.std(eval_rewards))
 
 
+
+def parse_set_value(raw):
+    """Parse a --set value: true/false -> bool, then int, then float, else str."""
+    low = raw.strip().lower()
+    if low in ("true", "false"):
+        return low == "true"
+    try:
+        return int(raw)
+    except ValueError:
+        pass
+    try:
+        return float(raw)
+    except ValueError:
+        return raw
+
+
+def apply_set_overrides(config, pairs):
+    """Apply KEY=VALUE overrides to a DQNConfig instance.
+
+    Unknown keys raise SystemExit: a typo must fail loudly instead of
+    silently training the wrong ablation variant.
+    """
+    applied = {}
+    for pair in pairs or []:
+        if "=" not in pair:
+            raise SystemExit(f"--set expects KEY=VALUE, got: {pair!r}")
+        key, raw = pair.split("=", 1)
+        key = key.strip()
+        if not hasattr(config, key):
+            raise SystemExit(
+                f"--set {key}: not a DQNConfig attribute. "
+                f"Check the spelling against src/config.py.")
+        value = parse_set_value(raw)
+        setattr(config, key, value)
+        applied[key] = value
+    return applied
+
+
+def dump_run_config(config, output_dir, run_name, seed, applied):
+    """Write run_config.json: full effective config of the run."""
+    if not output_dir:
+        return None
+    snapshot = {k: getattr(config, k) for k in dir(config)
+                if k.isupper() and not k.startswith('_')}
+    payload = {
+        "run_name": run_name,
+        "seed": seed,
+        "overrides": applied,
+        "config": {k: (v if isinstance(v, (int, float, bool, str)) else str(v))
+                   for k, v in sorted(snapshot.items())},
+    }
+    path = os.path.join(output_dir, "run_config.json")
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(payload, f, indent=2, sort_keys=True)
+    return path
+
+
 def main():
     import argparse
     parser = argparse.ArgumentParser()
@@ -299,6 +388,14 @@ def main():
     parser.add_argument('--frames', type=int, default=None, help='Override TOTAL_FRAMES')
     parser.add_argument('--eval-episodes', type=int, default=None)
     parser.add_argument('--eval-epsilon', type=float, default=None)
+    parser.add_argument('--set', action='append', default=[],
+                        metavar='KEY=VALUE',
+                        help='Override any DQNConfig attribute, e.g. '
+                             '--set USE_PER=false --set N_STEP=3')
+    parser.add_argument('--output-dir', type=str, default=None,
+                        help='Isolate logs/checkpoints/eval.csv of this run '
+                             'under this directory')
+    parser.add_argument('--run-name', type=str, default=None)
     args = parser.parse_args()
 
     set_seed(args.seed)
@@ -317,7 +414,22 @@ def main():
         config.EVAL_EPISODES = args.eval_episodes
     if args.eval_epsilon is not None:
         config.EVAL_EPSILON = args.eval_epsilon
-    trainer = Trainer(config)
+    applied = apply_set_overrides(config, args.set)
+    # Dedicated flags win over --set for the fields they cover.
+    config.SEED = args.seed
+    if args.frames is not None:
+        config.TOTAL_FRAMES = args.frames
+    if args.eval_episodes is not None:
+        config.EVAL_EPISODES = args.eval_episodes
+    if args.eval_epsilon is not None:
+        config.EVAL_EPSILON = args.eval_epsilon
+    if args.output_dir:
+        os.makedirs(args.output_dir, exist_ok=True)
+    dump_run_config(config, args.output_dir, args.run_name, args.seed, applied)
+    trainer = Trainer(config, output_dir=args.output_dir,
+                      run_name=args.run_name)
+    if applied:
+        trainer.log(f"Config overrides (--set): {applied}")
     trainer.log(f"Seed: {args.seed} | eval episodes: {config.EVAL_EPISODES} | eval epsilon: {config.EVAL_EPSILON}")
     
     if args.resume:
