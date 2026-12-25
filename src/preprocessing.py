@@ -6,6 +6,13 @@ Based on Mnih et al., 2015 (Nature) - Exact preprocessing from paper
 import numpy as np
 import cv2
 from collections import deque
+from numbers import Integral
+
+
+def _validate_positive_int(name, value):
+    if isinstance(value, bool) or not isinstance(value, Integral) or value <= 0:
+        raise ValueError(f"{name} must be a positive int, got {value!r}")
+    return int(value)
 
 
 class FramePreprocessor:
@@ -18,8 +25,8 @@ class FramePreprocessor:
     """
     
     def __init__(self, width=84, height=84):
-        self.width = width
-        self.height = height
+        self.width = _validate_positive_int("width", width)
+        self.height = _validate_positive_int("height", height)
         self.previous_frame = None  # Store previous frame for max operation
     
     def process(self, frame):
@@ -27,11 +34,24 @@ class FramePreprocessor:
         Preprocess a single frame according to Nature 2015 paper.
         
         Args:
-            frame: RGB frame (210, 160, 3)
-        
+            frame: RGB uint8 frame (210, 160, 3)
+
         Returns:
-            Preprocessed frame (84, 84)
+            Preprocessed frame (height, width); (84, 84) by default
         """
+        frame = np.asarray(frame)
+        if frame.ndim != 3 or frame.shape[2] != 3 or 0 in frame.shape[:2]:
+            raise ValueError(
+                f"frame must have shape (H, W, 3) with H, W > 0, got {frame.shape}"
+            )
+        if frame.dtype != np.uint8:
+            raise ValueError(f"frame must have dtype uint8, got {frame.dtype}")
+        if self.previous_frame is not None and frame.shape != self.previous_frame.shape:
+            raise ValueError(
+                f"frame shape changed from {self.previous_frame.shape} to "
+                f"{frame.shape}; call reset() before processing a new stream"
+            )
+
         # Step 1: Take maximum over current and previous frame (Nature 2015)
         if self.previous_frame is not None:
             # Take max pixel-wise between current and previous frame
@@ -48,8 +68,12 @@ class FramePreprocessor:
         yuv = cv2.cvtColor(max_frame, cv2.COLOR_RGB2YUV)
         y_channel = yuv[:, :, 0]  # Y channel (luminance)
         
-        # Step 3: Rescale to 84x84 (Nature 2015: "rescale it to 84x84")
-        resized = cv2.resize(y_channel, (84, 84), interpolation=cv2.INTER_AREA)
+        # Step 3: Rescale to width x height (Nature 2015: "rescale it to 84x84").
+        # cv2.resize takes dsize as (width, height); the returned array is
+        # therefore shaped (height, width).
+        resized = cv2.resize(
+            y_channel, (self.width, self.height), interpolation=cv2.INTER_AREA
+        )
         
         return resized.astype(np.uint8)
     
@@ -65,7 +89,7 @@ class FrameStack:
     """
     
     def __init__(self, num_frames=4):
-        self.num_frames = num_frames
+        self.num_frames = _validate_positive_int("num_frames", num_frames)
         self.frames = deque(maxlen=num_frames)
     
     def reset(self):
@@ -77,7 +101,7 @@ class FrameStack:
         Add a new frame to the stack.
         
         Args:
-            frame: Preprocessed frame (84, 84)
+            frame: Preprocessed frame (height, width)
         """
         self.frames.append(frame)
     
@@ -86,7 +110,7 @@ class FrameStack:
         Get the current state (stacked frames).
         
         Returns:
-            Stacked frames (4, 84, 84) or None if not enough frames
+            Stacked frames (num_frames, height, width), or None if not enough frames
         """
         if len(self.frames) < self.num_frames:
             return None
@@ -116,7 +140,7 @@ class AtariPreprocessor:
             frame: Initial RGB frame
         
         Returns:
-            Initial state (4, 84, 84)
+            Initial state (num_frames, height, width)
         """
         # Reset frame preprocessor (clears previous_frame)
         self.preprocessor.reset()
@@ -138,7 +162,7 @@ class AtariPreprocessor:
             frame: New RGB frame
         
         Returns:
-            Updated state (4, 84, 84)
+            Updated state (num_frames, height, width)
         """
         processed = self.preprocessor.process(frame)
         self.frame_stack.push(processed)
