@@ -2,6 +2,8 @@
 SumTree data structure for Prioritized Experience Replay
 Based on Schaul et al., 2015 (arXiv:1511.05952)
 """
+import math
+
 import numpy as np
 
 
@@ -16,9 +18,13 @@ class SumTree:
         Args:
             capacity: Maximum number of leaf nodes (experiences)
         """
-        self.capacity = capacity
-        self.tree = np.zeros(2 * capacity - 1)
-        self.data = np.zeros(capacity, dtype=object)
+        if isinstance(capacity, bool) or not isinstance(capacity, (int, np.integer)):
+            raise TypeError("capacity must be an integer")
+        if capacity < 1:
+            raise ValueError("capacity must be >= 1")
+        self.capacity = int(capacity)
+        self.tree = np.zeros(2 * self.capacity - 1)
+        self.data = np.zeros(self.capacity, dtype=object)
         self.write_index = 0
         self.n_entries = 0
     
@@ -30,6 +36,8 @@ class SumTree:
             idx: Tree index to propagate from
             change: Delta value to add
         """
+        if idx == 0:
+            return
         parent = (idx - 1) // 2
         self.tree[parent] += change
         
@@ -55,11 +63,22 @@ class SumTree:
             return idx
         
         # Navigate tree based on cumulative sum
-        if s <= self.tree[left]:
+        if s < self.tree[left]:
             return self._retrieve(left, s)
         else:
             return self._retrieve(right, s - self.tree[left])
     
+    @staticmethod
+    def _validate_priority(priority):
+        if isinstance(priority, bool) or not isinstance(
+            priority, (int, float, np.integer, np.floating)
+        ):
+            raise TypeError("priority must be a real number")
+        priority = float(priority)
+        if not math.isfinite(priority) or priority < 0:
+            raise ValueError("priority must be finite and >= 0")
+        return priority
+
     def total(self):
         """
         Returns:
@@ -75,6 +94,8 @@ class SumTree:
             priority: Priority value (TD error)
             data: Experience tuple (state, action, reward, next_state, done)
         """
+        priority = self._validate_priority(priority)
+
         # Tree index for this write
         idx = self.write_index + self.capacity - 1
         
@@ -101,6 +122,14 @@ class SumTree:
             idx: Tree index (not data index)
             priority: New priority value
         """
+        if isinstance(idx, bool) or not isinstance(idx, (int, np.integer)):
+            raise TypeError("idx must be an integer tree index")
+        if not self.capacity - 1 <= idx <= 2 * self.capacity - 2:
+            raise ValueError(
+                f"idx must be a leaf index in "
+                f"[{self.capacity - 1}, {2 * self.capacity - 2}], got {idx}"
+            )
+        priority = self._validate_priority(priority)
         change = priority - self.tree[idx]
         self.tree[idx] = priority
         self._propagate(idx, change)
@@ -115,6 +144,17 @@ class SumTree:
         Returns:
             tuple: (tree_idx, priority, data)
         """
+        if isinstance(s, bool) or not isinstance(
+            s, (int, float, np.integer, np.floating)
+        ):
+            raise TypeError("s must be a real number")
+        total = self.total()
+        if total <= 0:
+            raise ValueError("cannot sample from an empty SumTree (total priority is 0)")
+        if not math.isfinite(s) or s < 0 or s > total:
+            raise ValueError(f"s must be in [0, total()={total}], got {s}")
+        if s == total:
+            s = float(np.nextafter(total, 0.0))
         idx = self._retrieve(0, s)
         data_idx = idx - self.capacity + 1
         
