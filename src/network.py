@@ -9,6 +9,49 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 
+# (kernel_size, stride) of conv1/conv2/conv3 below, in order. The flattened
+# size feeding the fully-connected head depends on the input frame size, so
+# it is computed from these instead of assuming 84x84 frames (64 * 7 * 7).
+_CONV_KERNELS_STRIDES = ((8, 4), (4, 2), (3, 1))
+_CONV_OUT_CHANNELS = 64
+
+
+def _conv_output_size(input_height, input_width):
+    """Flattened conv-stack output size for an input_height x input_width frame.
+
+    Raises TypeError for non-integer dimensions and ValueError when a
+    dimension is too small to survive the conv stack (minimum 36).
+    """
+    size = []
+    for name, dim in (("input_height", input_height), ("input_width", input_width)):
+        if isinstance(dim, bool) or not isinstance(dim, int):
+            raise TypeError(f"{name} must be an int, got {type(dim).__name__}")
+        for kernel, stride in _CONV_KERNELS_STRIDES:
+            dim = (dim - kernel) // stride + 1
+            if dim < 1:
+                raise ValueError(
+                    f"{name}={input_height if name == 'input_height' else input_width} "
+                    f"is too small for the conv stack (minimum 36)"
+                )
+        size.append(dim)
+    return _CONV_OUT_CHANNELS * size[0] * size[1]
+
+
+def _validate_input_shape(x, input_channels, input_height, input_width):
+    """Reject inputs the fully-connected head was not built for, up front.
+
+    Without this, a frame size other than the constructed one only fails
+    inside the first Linear layer as a matmul shape mismatch.
+    """
+    expected = (input_channels, input_height, input_width)
+    if x.dim() != 4 or tuple(x.shape[1:]) != expected:
+        raise ValueError(
+            f"expected input of shape (batch, {expected[0]}, {expected[1]}, "
+            f"{expected[2]}), got {tuple(x.shape)}; construct the network "
+            f"with matching input_channels/input_height/input_width"
+        )
+
+
 class NoisyLinear(nn.Module):
     """Factorised Gaussian NoisyNet layer (Fortunato et al., 2018)."""
     
@@ -59,7 +102,8 @@ class CategoricalDQN(nn.Module):
     """C51 Distributional DQN with optional Dueling streams (Bellemare et al., 2017)."""
     
     def __init__(self, input_channels=4, num_actions=4, num_atoms=51, 
-                 v_min=-10, v_max=10, dueling=True, noisy=False, std_init=0.5):
+                 v_min=-10, v_max=10, dueling=True, noisy=False, std_init=0.5,
+                 input_height=84, input_width=84):
         super(CategoricalDQN, self).__init__()
         
         self.num_actions = num_actions
@@ -68,6 +112,9 @@ class CategoricalDQN(nn.Module):
         self.v_max = v_max
         self.dueling = dueling
         self.noisy = noisy
+        self.input_channels = input_channels
+        self.input_height = input_height
+        self.input_width = input_width
         
         self.register_buffer('support', torch.linspace(v_min, v_max, num_atoms))
         self.delta_z = (v_max - v_min) / (num_atoms - 1)
@@ -77,7 +124,7 @@ class CategoricalDQN(nn.Module):
         self.conv2 = nn.Conv2d(32, 64, kernel_size=4, stride=2)
         self.conv3 = nn.Conv2d(64, 64, kernel_size=3, stride=1)
         
-        conv_output_size = 64 * 7 * 7
+        conv_output_size = _conv_output_size(input_height, input_width)
         
         Linear = NoisyLinear if noisy else nn.Linear
         
@@ -114,6 +161,7 @@ class CategoricalDQN(nn.Module):
 
     def forward(self, x):
         """Returns log-probabilities over atoms for each action: (batch, actions, atoms)."""
+        _validate_input_shape(x, self.input_channels, self.input_height, self.input_width)
         batch_size = x.size(0)
         x = x.float() / 255.0
         
@@ -149,16 +197,20 @@ class CategoricalDQN(nn.Module):
 class DQN(nn.Module):
     """Standard DQN with optional Dueling streams (Wang et al., 2016)."""
     
-    def __init__(self, input_channels=4, num_actions=4, dueling=True, noisy=False, std_init=0.5):
+    def __init__(self, input_channels=4, num_actions=4, dueling=True, noisy=False,
+                 std_init=0.5, input_height=84, input_width=84):
         super(DQN, self).__init__()
         self.dueling = dueling
         self.noisy = noisy
+        self.input_channels = input_channels
+        self.input_height = input_height
+        self.input_width = input_width
         
         self.conv1 = nn.Conv2d(input_channels, 32, kernel_size=8, stride=4)
         self.conv2 = nn.Conv2d(32, 64, kernel_size=4, stride=2)
         self.conv3 = nn.Conv2d(64, 64, kernel_size=3, stride=1)
         
-        conv_output_size = 64 * 7 * 7
+        conv_output_size = _conv_output_size(input_height, input_width)
         Linear = NoisyLinear if noisy else nn.Linear
         
         if self.dueling:
@@ -183,6 +235,7 @@ class DQN(nn.Module):
             self.fc2 = Linear(512, num_actions, std_init) if noisy else nn.Linear(512, num_actions)
 
     def forward(self, x):
+        _validate_input_shape(x, self.input_channels, self.input_height, self.input_width)
         x = x.float() / 255.0
         x = F.relu(self.conv1(x))
         x = F.relu(self.conv2(x))
