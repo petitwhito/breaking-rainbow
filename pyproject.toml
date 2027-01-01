@@ -7,12 +7,13 @@ requires-python = ">=3.9"
 dependencies = [
     "torch>=2.0.0",
     "gymnasium[atari]>=0.29.0",
-    "gymnasium[accept-rom-license]",
     "numpy>=1.24.0",
     "opencv-python>=4.8.0",
     "matplotlib>=3.7.0",
     "tensorboard>=2.14.0",
-    "ale-py>=0.8.0",
+    # ale-py >= 0.9 ships the Atari ROMs, replacing the removed
+    # gymnasium[accept-rom-license] extra (dropped in Gymnasium 1.0).
+    "ale-py>=0.9.0",
     "moviepy>=1.0.3",
     "pandas>=2.3.3",
 ]
